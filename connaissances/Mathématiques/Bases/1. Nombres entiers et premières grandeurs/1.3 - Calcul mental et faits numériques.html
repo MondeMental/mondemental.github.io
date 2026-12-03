@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 - Calcul mental et faits numériques</title>
+<style>:root{--bleu:#1F5FA8;--bleuclair:#E8F0FA;--vert:#2E7D32;--vertclair:#EAF5EA;--orange:#D9730D;--orangeclair:#FDF1E4;--rouge:#C62828;--rougeclair:#FDECEC;--gris:#666;--grisclair:#F3F4F6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;color:#1d1d1f;background:#fff}
+math{font-size:1.05em}
+.side{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:var(--bleuclair);border-right:2px solid var(--bleu);padding:22px 14px 30px}
+.side-t{font-weight:700;color:var(--bleu);font-size:1.15em;margin-bottom:14px}
+.side a{display:flex;gap:9px;align-items:flex-start;text-decoration:none;color:var(--bleu);font-size:.86em;line-height:1.3;padding:5px 6px;border-radius:6px;margin-bottom:4px}
+.side a:hover{background:#d6e4f6}
+.side .lettre{flex:none;display:inline-block;min-width:22px;text-align:center;background:var(--bleu);color:#fff;font-weight:700;border-radius:3px;padding:1px 0}
+main{margin-left:250px;max-width:900px;padding:26px 40px 60px}
+header{margin-bottom:10px}
+.etape{color:var(--gris);font-size:.9em}
+.titre-ligne{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{color:var(--bleu);font-size:1.75em;margin:.2em 0 .4em}
+#valider{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:.95em;padding:7px 16px;border-radius:999px;cursor:pointer;border:2px solid #b8b8b8;background:#f1f1f1;color:#8a8a8a;transition:all .15s}
+#valider .voyant{width:12px;height:12px;border-radius:50%;background:#c4c4c4}
+#valider.on{background:var(--orangeclair);border-color:var(--orange);color:var(--orange)}
+#valider.on .voyant{background:var(--orange);box-shadow:0 0 6px 2px rgba(217,115,13,.6)}
+section{scroll-margin-top:16px;margin:26px 0 30px}
+h2{display:flex;gap:.4em;color:var(--bleu);font-size:1.2em;margin:0 0 12px;padding-bottom:5px;border-bottom:2px solid var(--bleuclair)}
+h2 .lettre{flex:none;min-width:2em}
+h3{color:var(--bleu);font-size:1.05em;margin:16px 0 6px}
+p{margin:.45em 0}
+ul,ol{margin:.35em 0 .35em 0;padding-left:1.4em}
+li{margin:.15em 0}
+.box{border-radius:8px;margin:12px 0;padding:0 14px 10px;border:1.5px solid}
+.box-h{font-weight:700;margin:0 -14px 8px;padding:5px 14px;border-radius:6px 6px 0 0;color:#fff}
+.def,.regle,.prop,.vocab{border-color:var(--bleu);background:var(--bleuclair)}
+.def .box-h,.regle .box-h,.prop .box-h,.vocab .box-h{background:var(--bleu)}
+.methode{border-color:var(--orange);background:var(--orangeclair)}
+.astuce{border-color:var(--vert);background:var(--vertclair)}
+.methode .box-h{background:var(--orange)}
+.astuce .box-h{background:var(--vert)}
+.exemple{border-color:#9fbbe0;background:#fff}
+.exemple .box-h{background:#fff;color:var(--bleu);border-bottom:1px solid #d5e2f3}
+.attention{border-color:var(--rouge);border-width:2px;background:#fff}
+.attention .box-h{background:var(--rouge)}
+.remarque{border-color:#c9c9c9;background:var(--grisclair)}
+.remarque .box-h{background:#8a8a8a}
+.retenir{border-color:var(--vert);background:var(--vertclair)}
+.retenir .box-h{background:var(--vert)}
+.vide{color:var(--gris);font-style:italic;background:var(--grisclair);border:1px dashed #c9c9c9;border-radius:6px;padding:8px 12px}
+.manque{color:var(--gris);font-style:italic;font-size:.92em;border-left:3px solid #c9c9c9;padding:2px 10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid #9fb6d6;padding:5px 12px;text-align:center}
+th{background:var(--bleuclair);color:var(--bleu)}
+.c-num{color:var(--vert);font-weight:700}.c-den{color:var(--rouge);font-weight:700}
+.c-b{color:var(--bleu);font-weight:700}.c-o{color:var(--orange);font-weight:700}.c-r{color:var(--rouge);font-weight:700}.c-v{color:var(--vert);font-weight:700}
+.fig{text-align:center;margin:10px 0}
+.fig svg{max-width:100%;height:auto}
+.fig .leg{font-size:.85em;color:var(--gris)}
+footer{margin-top:40px;padding-top:10px;border-top:1px solid #ddd;font-size:.85em;color:var(--gris)}
+footer h3{color:var(--gris);font-size:1em;margin:0 0 4px}
+footer a{color:var(--bleu)}
+@media (max-width:800px){.side{position:static;width:auto;border-right:none;border-bottom:2px solid var(--bleu)}main{margin-left:0;padding:16px}}
+@media print{.side,#valider{display:none}main{margin-left:0;max-width:none;padding:0}section{break-inside:auto}.box{break-inside:avoid}}
+.pose{border-collapse:collapse;margin:8px 0 8px 10px;font-family:"Consolas","DejaVu Sans Mono",monospace;font-size:1.05em}
+.pose td{border:none;padding:0 5px;text-align:center;min-width:1.1em}
+.pose tr.res td{border-top:2px solid #333}
+.pose .ret{color:var(--rouge);font-size:.75em;vertical-align:bottom}
+.pose .op{color:var(--bleu);font-weight:700}
+.numeration td,.numeration th{min-width:3.2em}
+.cote{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.cote>div{flex:1 1 260px}
+.pyth{margin:8px auto;font-size:.92em}
+.pyth td,.pyth th{padding:3px 8px;min-width:2.3em}
+.pyth td.carre{background:#FDF1E4;font-weight:700;color:#D9730D}
+.theoreme{border-color:#5B3E96;background:#F2EEF9}
+.theoreme .box-h{background:#5B3E96}
+pre{background:#fff;border:1px solid #d5e2f3;border-left:4px solid var(--bleu);border-radius:6px;padding:8px 12px;font-size:.88em;line-height:1.45;overflow-x:auto}
+code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.92em}
+p code,li code,td code{background:#eef3fa;padding:0 4px;border-radius:3px}
+.ex{margin:.5em 0 .6em 1.1em;color:#4f6587;font-style:italic}
+.ex>:first-child{margin-top:0}
+.ex p{margin:.25em 0}
+.ex .ex-t{font-style:italic;color:#4f6587}
+.ex table,.ex .fig{font-style:normal;color:#1d1d1f}
+.ex{break-inside:avoid}
+.pyth td.haut{background:#EAF5EA;color:#1B5E20;font-weight:700}
+.pyth td.bas{background:#F3F4F6;color:#A0A0A0}
+.pyth td.paire{outline:2.5px solid #1F5FA8;outline-offset:-2px}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Sommaire">
+<div class="side-t">Sommaire</div>
+<a href="#sec-A"><span class="lettre">A</span><span class="txt">Connaître les tables d’addition et de multiplication dans les deux sens (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>7</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">3 \times 7 = 21</annotation></semantics></math>, mais aussi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">21 = 3 \times 7</annotation></semantics></math>)</span></a><a href="#sec-B"><span class="lettre">B</span><span class="txt">Connaître doubles, moitiés, multiples de 25, décompositions de 60</span></a><a href="#sec-C"><span class="lettre">C</span><span class="txt">Ajouter ou soustraire 9, 19, 29…</span></a><a href="#sec-D"><span class="lettre">D</span><span class="txt">Calculer un produit du type <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">13 \times 7</annotation></semantics></math> par distributivité (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">10 \times 7 + 3 \times 7</annotation></semantics></math>)</span></a>
+</nav>
+<main>
+<header>
+<div class="etape">Étape 1 — Nombres entiers et premières grandeurs</div>
+<div class="titre-ligne"><h1>1.3 - Calcul mental et faits numériques</h1>
+<button id="valider" type="button" class="on" aria-pressed="true"><span class="voyant"></span>À valider</button></div>
+</header>
+<section id="sec-A"><h2><span class="lettre">A&nbsp;:</span> <span>Connaître les tables d’addition et de multiplication dans les deux sens (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>7</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">3 \times 7 = 21</annotation></semantics></math>, mais aussi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">21 = 3 \times 7</annotation></semantics></math>)</span></h2><div class="box remarque"><div class="box-h">Rappel — La multiplication est commutative</div>
+<p>On peut échanger les deux nombres d’une multiplication <strong>sans changer le résultat</strong>.</p>
+<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> 3 × 7 = 7 × 3 = 21. Dans la table de Pythagore ci-dessous, ces deux cases sont <strong style="color:#1F5FA8">encadrées en bleu</strong>.</p></div>
+</div>
+<div class="fig">
+<table class="pyth">
+<tr><th>×</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><th>1</th><td class="carre">1</td><td class="haut">2</td><td class="haut">3</td><td class="haut">4</td><td class="haut">5</td><td class="haut">6</td><td class="haut">7</td><td class="haut">8</td><td class="haut">9</td><td class="haut">10</td></tr>
+<tr><th>2</th><td class="bas">2</td><td class="carre">4</td><td class="haut">6</td><td class="haut">8</td><td class="haut">10</td><td class="haut">12</td><td class="haut">14</td><td class="haut">16</td><td class="haut">18</td><td class="haut">20</td></tr>
+<tr><th>3</th><td class="bas">3</td><td class="bas">6</td><td class="carre">9</td><td class="haut">12</td><td class="haut">15</td><td class="haut">18</td><td class="haut paire">21</td><td class="haut">24</td><td class="haut">27</td><td class="haut">30</td></tr>
+<tr><th>4</th><td class="bas">4</td><td class="bas">8</td><td class="bas">12</td><td class="carre">16</td><td class="haut">20</td><td class="haut">24</td><td class="haut">28</td><td class="haut">32</td><td class="haut">36</td><td class="haut">40</td></tr>
+<tr><th>5</th><td class="bas">5</td><td class="bas">10</td><td class="bas">15</td><td class="bas">20</td><td class="carre">25</td><td class="haut">30</td><td class="haut">35</td><td class="haut">40</td><td class="haut">45</td><td class="haut">50</td></tr>
+<tr><th>6</th><td class="bas">6</td><td class="bas">12</td><td class="bas">18</td><td class="bas">24</td><td class="bas">30</td><td class="carre">36</td><td class="haut">42</td><td class="haut">48</td><td class="haut">54</td><td class="haut">60</td></tr>
+<tr><th>7</th><td class="bas">7</td><td class="bas">14</td><td class="bas paire">21</td><td class="bas">28</td><td class="bas">35</td><td class="bas">42</td><td class="carre">49</td><td class="haut">56</td><td class="haut">63</td><td class="haut">70</td></tr>
+<tr><th>8</th><td class="bas">8</td><td class="bas">16</td><td class="bas">24</td><td class="bas">32</td><td class="bas">40</td><td class="bas">48</td><td class="bas">56</td><td class="carre">64</td><td class="haut">72</td><td class="haut">80</td></tr>
+<tr><th>9</th><td class="bas">9</td><td class="bas">18</td><td class="bas">27</td><td class="bas">36</td><td class="bas">45</td><td class="bas">54</td><td class="bas">63</td><td class="bas">72</td><td class="carre">81</td><td class="haut">90</td></tr>
+<tr><th>10</th><td class="bas">10</td><td class="bas">20</td><td class="bas">30</td><td class="bas">40</td><td class="bas">50</td><td class="bas">60</td><td class="bas">70</td><td class="bas">80</td><td class="bas">90</td><td class="carre">100</td></tr>
+</table>
+<div class="leg">La table de Pythagore : le résultat est à la croisée de la ligne et de la colonne.<br><span style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:#EAF5EA;border:1px solid #2E7D32;margin:0 .3em 0 .9em"></span>à apprendre<span style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:#FDF1E4;border:1px solid #D9730D;margin:0 .3em 0 .9em"></span>les carrés (3 × 3, 4 × 4…)<span style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;background:#F3F4F6;border:1px solid #bbb;margin:0 .3em 0 .9em"></span>déjà connu grâce à la commutativité<br>Le tableau est symétrique par rapport à la diagonale des carrés : par exemple, <strong style="color:#1F5FA8">3 × 7 = 21</strong> et <strong style="color:#1F5FA8">7 × 3 = 21</strong> (cases entourées en bleu). Il suffit donc d’apprendre la partie verte et la diagonale, soit <strong>55 résultats sur 100</strong>.</div>
+</div>
+<div class="box astuce"><div class="box-h">Astuce — Pour retenir plus vite</div>
+<ul>
+<li>Grâce à la commutativité, il suffit d’apprendre <strong>la moitié</strong> du tableau : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>4</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">7 \times 4 = 4 \times 7</annotation></semantics></math>.</li>
+<li><strong>Table de 5</strong> : elle est facile à retenir, car ses résultats finissent <strong>une fois sur deux par 5</strong> et <strong>une fois sur deux par 0</strong>.<div class="ex"><p><span class="ex-t">Exemples&nbsp;:</span> 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. Quand on multiplie 5 par un nombre impair, le résultat finit par 5 : 5 × 3 = 15, 5 × 7 = 35. Quand on multiplie 5 par un nombre pair, le résultat finit par 0 : 5 × 4 = 20, 5 × 8 = 40.</p></div></li>
+<li><strong>Table de 9</strong> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>×</mo><mi>n</mi><mo>=</mo><mn>10</mn><mo>×</mo><mi>n</mi><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">9 \times n = 10 \times n - n</annotation></semantics></math>.<div class="ex"><p><span class="ex-t">Exemples&nbsp;:</span> on multiplie par 10, puis on enlève le nombre une fois.</p><p>9 × 3 = 30 − 3 = 27</p><p>9 × 7 = 70 − 7 = 63</p><p>9 × 8 = 80 − 8 = 72</p></div></li>
+</ul>
+</div>
+</section><section id="sec-B"><h2><span class="lettre">B&nbsp;:</span> <span>Connaître doubles, moitiés, multiples de 25, décompositions de 60</span></h2><div class="box def"><div class="box-h">Définition — Doubles et moitiés</div>
+<ul>
+<li>Le <strong>double</strong> d’un nombre, c’est ce nombre ajouté à lui-même. On peut aussi dire que le double, c’est la <strong>multiplication par 2</strong>.<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> le double de 8 est 8 + 8 = 16, ou 8 × 2 = 16.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 600 216" width="600" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Calibri,Carlito,sans-serif"><title>Le double de 8 : 8 + 8 = 16, soit 1 dizaine et 6 unités</title><path d="M35.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M35.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M55.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M35.0 52 h20 v-20 h-20 Z M35.0 32 l10.0 -10.0 h20 l-10.0 10.0 M55.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M65.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M65.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M85.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M65.0 52 h20 v-20 h-20 Z M65.0 32 l10.0 -10.0 h20 l-10.0 10.0 M85.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M95.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M95.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M115.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M95.0 52 h20 v-20 h-20 Z M95.0 32 l10.0 -10.0 h20 l-10.0 10.0 M115.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M125.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M125.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M145.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M125.0 52 h20 v-20 h-20 Z M125.0 32 l10.0 -10.0 h20 l-10.0 10.0 M145.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M155.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M155.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M175.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M155.0 52 h20 v-20 h-20 Z M155.0 32 l10.0 -10.0 h20 l-10.0 10.0 M175.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M185.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M185.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M205.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M185.0 52 h20 v-20 h-20 Z M185.0 32 l10.0 -10.0 h20 l-10.0 10.0 M205.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M215.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M215.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M235.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M215.0 52 h20 v-20 h-20 Z M215.0 32 l10.0 -10.0 h20 l-10.0 10.0 M235.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M245.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M245.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M265.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M245.0 52 h20 v-20 h-20 Z M245.0 32 l10.0 -10.0 h20 l-10.0 10.0 M265.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="155.0" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F5FA8">8</text><text x="300.0" y="44" text-anchor="middle" font-size="24" font-weight="bold" fill="#333">+</text><path d="M325.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M325.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M345.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M325.0 52 h20 v-20 h-20 Z M325.0 32 l10.0 -10.0 h20 l-10.0 10.0 M345.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M355.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M355.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M375.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M355.0 52 h20 v-20 h-20 Z M355.0 32 l10.0 -10.0 h20 l-10.0 10.0 M375.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M385.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M385.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M405.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M385.0 52 h20 v-20 h-20 Z M385.0 32 l10.0 -10.0 h20 l-10.0 10.0 M405.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M415.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M415.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M435.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M415.0 52 h20 v-20 h-20 Z M415.0 32 l10.0 -10.0 h20 l-10.0 10.0 M435.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M445.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M445.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M465.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M445.0 52 h20 v-20 h-20 Z M445.0 32 l10.0 -10.0 h20 l-10.0 10.0 M465.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M475.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M475.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M495.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M475.0 52 h20 v-20 h-20 Z M475.0 32 l10.0 -10.0 h20 l-10.0 10.0 M495.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M505.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M505.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M525.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M505.0 52 h20 v-20 h-20 Z M505.0 32 l10.0 -10.0 h20 l-10.0 10.0 M525.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M535.0 52 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M535.0 32 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M555.0 52 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M535.0 52 h20 v-20 h-20 Z M535.0 32 l10.0 -10.0 h20 l-10.0 10.0 M555.0 52 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="445.0" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F5FA8">8</text><text x="70.0" y="132" text-anchor="middle" font-size="24" font-weight="bold" fill="#333">=</text><path d="M96.0 140 h200 v-20 h-200 Z" fill="#9CD39C"/><path d="M96.0 120 l10.0 -10.0 h200 l-10.0 10.0 Z" fill="#C8E8C8"/><path d="M296.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6DB46D"/><path d="M116.0 140 v-20 l10.0 -10.0 M136.0 140 v-20 l10.0 -10.0 M156.0 140 v-20 l10.0 -10.0 M176.0 140 v-20 l10.0 -10.0 M196.0 140 v-20 l10.0 -10.0 M216.0 140 v-20 l10.0 -10.0 M236.0 140 v-20 l10.0 -10.0 M256.0 140 v-20 l10.0 -10.0 M276.0 140 v-20 l10.0 -10.0" fill="none" stroke="#2E7D32" stroke-opacity=".45" stroke-width="1"/><path d="M96.0 140 h200 v-20 h-200 Z M96.0 120 l10.0 -10.0 h200 l-10.0 10.0 M296.0 140 l10.0 -10.0 v-20" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round"/><text x="201.0" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">1 dizaine</text><path d="M324.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M324.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M344.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M324.0 140 h20 v-20 h-20 Z M324.0 120 l10.0 -10.0 h20 l-10.0 10.0 M344.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M354.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M354.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M374.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M354.0 140 h20 v-20 h-20 Z M354.0 120 l10.0 -10.0 h20 l-10.0 10.0 M374.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M384.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M384.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M404.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M384.0 140 h20 v-20 h-20 Z M384.0 120 l10.0 -10.0 h20 l-10.0 10.0 M404.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M414.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M414.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M434.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M414.0 140 h20 v-20 h-20 Z M414.0 120 l10.0 -10.0 h20 l-10.0 10.0 M434.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M444.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M444.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M464.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M444.0 140 h20 v-20 h-20 Z M444.0 120 l10.0 -10.0 h20 l-10.0 10.0 M464.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M474.0 140 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M474.0 120 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M494.0 140 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M474.0 140 h20 v-20 h-20 Z M474.0 120 l10.0 -10.0 h20 l-10.0 10.0 M494.0 140 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="414.0" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8">6 unités</text><text x="300.0" y="204" text-anchor="middle" font-size="19" font-weight="bold" fill="#333">le double de 8 est 16</text></svg></div></div></li>
+<li>La <strong>moitié</strong> d’un nombre, c’est ce qu’on obtient en le partageant en 2 parts égales. On peut aussi dire que la moitié, c’est la <strong>division par 2</strong>.<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> la moitié de 12 est 6, car 12 = 6 + 6 ; autrement dit, 12 ÷ 2 = 6.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 600 272" width="600" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Calibri,Carlito,sans-serif"><title>La moitié de 12 : on partage 12 en 2 parts égales de 6</title><text x="300.0" y="20" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">12</text><path d="M156.0 62 h200 v-20 h-200 Z" fill="#9CD39C"/><path d="M156.0 42 l10.0 -10.0 h200 l-10.0 10.0 Z" fill="#C8E8C8"/><path d="M356.0 62 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6DB46D"/><path d="M176.0 62 v-20 l10.0 -10.0 M196.0 62 v-20 l10.0 -10.0 M216.0 62 v-20 l10.0 -10.0 M236.0 62 v-20 l10.0 -10.0 M256.0 62 v-20 l10.0 -10.0 M276.0 62 v-20 l10.0 -10.0 M296.0 62 v-20 l10.0 -10.0 M316.0 62 v-20 l10.0 -10.0 M336.0 62 v-20 l10.0 -10.0" fill="none" stroke="#2E7D32" stroke-opacity=".45" stroke-width="1"/><path d="M156.0 62 h200 v-20 h-200 Z M156.0 42 l10.0 -10.0 h200 l-10.0 10.0 M356.0 62 l10.0 -10.0 v-20" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round"/><text x="261.0" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">1 dizaine</text><path d="M384.0 62 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M384.0 42 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M404.0 62 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M384.0 62 h20 v-20 h-20 Z M384.0 42 l10.0 -10.0 h20 l-10.0 10.0 M404.0 62 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M414.0 62 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M414.0 42 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M434.0 62 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M414.0 62 h20 v-20 h-20 Z M414.0 42 l10.0 -10.0 h20 l-10.0 10.0 M434.0 62 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="414.0" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8">2 unités</text><line x1="300.0" y1="100" x2="300.0" y2="132" stroke="#555" stroke-width="2.5"/><path d="M300.0 142 l-6 -11 h12 Z" fill="#555"/><text x="314.0" y="124" font-size="15" font-style="italic" fill="#555">on partage en 2 parts égales</text><rect x="89.0" y="156" width="196" height="50" rx="10" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M97.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M97.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M117.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M97.0 196 h20 v-20 h-20 Z M97.0 176 l10.0 -10.0 h20 l-10.0 10.0 M117.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M127.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M127.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M147.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M127.0 196 h20 v-20 h-20 Z M127.0 176 l10.0 -10.0 h20 l-10.0 10.0 M147.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M157.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M157.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M177.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M157.0 196 h20 v-20 h-20 Z M157.0 176 l10.0 -10.0 h20 l-10.0 10.0 M177.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M187.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M187.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M207.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M187.0 196 h20 v-20 h-20 Z M187.0 176 l10.0 -10.0 h20 l-10.0 10.0 M207.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M217.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M217.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M237.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M217.0 196 h20 v-20 h-20 Z M217.0 176 l10.0 -10.0 h20 l-10.0 10.0 M237.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M247.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M247.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M267.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M247.0 196 h20 v-20 h-20 Z M247.0 176 l10.0 -10.0 h20 l-10.0 10.0 M267.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="187.0" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8">6 unités</text><rect x="315.0" y="156" width="196" height="50" rx="10" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M323.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M323.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M343.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M323.0 196 h20 v-20 h-20 Z M323.0 176 l10.0 -10.0 h20 l-10.0 10.0 M343.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M353.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M353.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M373.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M353.0 196 h20 v-20 h-20 Z M353.0 176 l10.0 -10.0 h20 l-10.0 10.0 M373.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M383.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M383.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M403.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M383.0 196 h20 v-20 h-20 Z M383.0 176 l10.0 -10.0 h20 l-10.0 10.0 M403.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M413.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M413.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M433.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M413.0 196 h20 v-20 h-20 Z M413.0 176 l10.0 -10.0 h20 l-10.0 10.0 M433.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M443.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M443.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M463.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M443.0 196 h20 v-20 h-20 Z M443.0 176 l10.0 -10.0 h20 l-10.0 10.0 M463.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><path d="M473.0 196 h20 v-20 h-20 Z" fill="#9DC0EA"/><path d="M473.0 176 l10.0 -10.0 h20 l-10.0 10.0 Z" fill="#C9DCF4"/><path d="M493.0 196 l10.0 -10.0 v-20 l-10.0 10.0 Z" fill="#6F9FD8"/><path d="M473.0 196 h20 v-20 h-20 Z M473.0 176 l10.0 -10.0 h20 l-10.0 10.0 M493.0 196 l10.0 -10.0 v-20" fill="none" stroke="#1F5FA8" stroke-width="1.6" stroke-linejoin="round"/><text x="413.0" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8">6 unités</text><text x="300.0" y="260" text-anchor="middle" font-size="19" font-weight="bold" fill="#333">la moitié de 12 est 6</text></svg></div></div></li>
+</ul>
+<p>Prendre la moitié <strong>défait</strong> le double.</p>
+</div>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Nombre</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+<th style="text-align: center;">15</th>
+<th style="text-align: center;">20</th>
+<th style="text-align: center;">25</th>
+<th style="text-align: center;">50</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Double</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">100</td>
+</tr>
+</tbody>
+</table>
+<div class="box astuce"><div class="box-h">Astuce — Calculer la moitié d&#39;un grand nombre</div>
+<p>Pour calculer la moitié d’un grand nombre, on le <strong>décompose</strong> en milliers, centaines, dizaines et unités. On prend la moitié de chaque morceau, puis on <strong>additionne</strong> les résultats.</p>
+<div class="ex"><p><span class="ex-t">Exemple — la moitié de 58&nbsp;:</span> 58 = <strong style="color:#2E7D32">50</strong> + <strong style="color:#1F5FA8">8</strong>.</p><p>La moitié de <strong style="color:#2E7D32">50</strong> est <strong style="color:#2E7D32">25</strong> ; la moitié de <strong style="color:#1F5FA8">8</strong> est <strong style="color:#1F5FA8">4</strong>.</p><p>La moitié de 58 est donc <strong style="color:#2E7D32">25</strong> + <strong style="color:#1F5FA8">4</strong> = <strong>29</strong>.</p></div>
+<div class="ex"><p><span class="ex-t">Exemple — la moitié de 4 862&nbsp;:</span> 4 862 = <strong style="color:#5B3E96">4 000</strong> + <strong style="color:#D9730D">800</strong> + <strong style="color:#2E7D32">60</strong> + <strong style="color:#1F5FA8">2</strong>.</p><p>La moitié de <strong style="color:#5B3E96">4 000</strong> est <strong style="color:#5B3E96">2 000</strong> ; la moitié de <strong style="color:#D9730D">800</strong> est <strong style="color:#D9730D">400</strong> ; la moitié de <strong style="color:#2E7D32">60</strong> est <strong style="color:#2E7D32">30</strong> ; la moitié de <strong style="color:#1F5FA8">2</strong> est <strong style="color:#1F5FA8">1</strong>.</p><p>La moitié de 4 862 est donc <strong style="color:#5B3E96">2 000</strong> + <strong style="color:#D9730D">400</strong> + <strong style="color:#2E7D32">30</strong> + <strong style="color:#1F5FA8">1</strong> = <strong>2 431</strong>.</p><p style="font-size:.9em">Couleurs : <strong style="color:#5B3E96">milliers</strong>, <strong style="color:#D9730D">centaines</strong>, <strong style="color:#2E7D32">dizaines</strong>, <strong style="color:#1F5FA8">unités</strong>.</p></div>
+</div>
+<p class="manque">
+Les multiples de 25 et les décompositions de 60 ne sont pas traités pour le moment. Des références seront ajoutées par la suite.
+</p>
+</section><section id="sec-C"><h2><span class="lettre">C&nbsp;:</span> <span>Ajouter ou soustraire 9, 19, 29… ; multiplier par 10 ou 100 ; multiplier par 4 ou 8 par doublements</span></h2><div class="box methode"><div class="box-h">Méthode — Ajouter ou soustraire 9, 19, 29…</div>
+<p>On <strong style="color:#2E7D32">arrondit</strong> (on ajoute ou on enlève une dizaine ronde), puis on <strong style="color:#C62828">ajuste</strong> (on corrige de 1). En <strong style="color:#1F5FA8">bleu</strong>, le résultat intermédiaire.</p>
+<ul>
+<li><strong>Ajouter 9</strong>, c’est <strong style="color:#2E7D32">ajouter 10</strong>, puis <strong style="color:#C62828">enlever 1</strong> : on a ajouté 1 de trop, on le retire.<div class="ex"><p><span class="ex-t">Exemples&nbsp;:</span></p><p>47 + 9 = 47 <strong style="color:#2E7D32">+ 10</strong> <strong style="color:#C62828">− 1</strong> = <strong style="color:#1F5FA8">57</strong> <strong style="color:#C62828">− 1</strong> = <strong>56</strong></p><p>85 + 9 = 85 <strong style="color:#2E7D32">+ 10</strong> <strong style="color:#C62828">− 1</strong> = <strong style="color:#1F5FA8">95</strong> <strong style="color:#C62828">− 1</strong> = <strong>94</strong></p></div></li>
+<li><strong>Ajouter 19</strong>, c’est <strong style="color:#2E7D32">ajouter 20</strong>, puis <strong style="color:#C62828">enlever 1</strong>.<div class="ex"><p><span class="ex-t">Exemples&nbsp;:</span></p><p>47 + 19 = 47 <strong style="color:#2E7D32">+ 20</strong> <strong style="color:#C62828">− 1</strong> = <strong style="color:#1F5FA8">67</strong> <strong style="color:#C62828">− 1</strong> = <strong>66</strong></p><p>128 + 19 = 128 <strong style="color:#2E7D32">+ 20</strong> <strong style="color:#C62828">− 1</strong> = <strong style="color:#1F5FA8">148</strong> <strong style="color:#C62828">− 1</strong> = <strong>147</strong></p></div></li>
+<li><strong>Soustraire 9</strong>, c’est <strong style="color:#2E7D32">soustraire 10</strong>, puis <strong style="color:#C62828">ajouter 1</strong> : on a enlevé 1 de trop, on le remet.<div class="ex"><p><span class="ex-t">Exemples&nbsp;:</span></p><p>47 − 9 = 47 <strong style="color:#2E7D32">− 10</strong> <strong style="color:#C62828">+ 1</strong> = <strong style="color:#1F5FA8">37</strong> <strong style="color:#C62828">+ 1</strong> = <strong>38</strong></p><p>63 − 9 = 63 <strong style="color:#2E7D32">− 10</strong> <strong style="color:#C62828">+ 1</strong> = <strong style="color:#1F5FA8">53</strong> <strong style="color:#C62828">+ 1</strong> = <strong>54</strong></p></div></li>
+</ul>
+</div>
+<div class="box astuce"><div class="box-h">Astuce — Multiplier par 10 ou par 100</div>
+<p>Pour un nombre entier, multiplier par 10 revient à écrire <strong>un 0</strong> à droite, et multiplier par 100 à écrire <strong>deux 0</strong> : <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>360</mn></mrow><annotation encoding="application/x-tex">36 \times 10 = 360</annotation></semantics></math> ; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>600</mn></mrow><annotation encoding="application/x-tex">36 \times 100 = 3\,600</annotation></semantics></math>.</p>
+</div>
+<div class="box methode"><div class="box-h">Méthode — Multiplier par 4 ou par 8 en doublant</div>
+<ul>
+<li>Multiplier par 4, c’est <strong>doubler deux fois</strong>, car 4 = 2 × 2.<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> 13 × 4 : le double de 13 est 26, puis le double de 26 est 52. Donc 13 × 4 = 52.</p><div class="fig" style="text-align:center"><svg viewBox="0 0 320 76" width="320" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>13 × 4 : on double 13 (26), puis on double 26 (52)</title><text x="64.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">13 × 4</text><text x="186.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">26</text><text x="282.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">52</text><path d="M102 36 Q138.0 2 170 32" fill="none" stroke="#C62828" stroke-width="2.3"/><path d="M174 38 l-13 -3 l7 -10 Z" fill="#C62828"/><text x="138.0" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">× 2</text><path d="M198 36 Q234.0 2 266 32" fill="none" stroke="#C62828" stroke-width="2.3"/><path d="M270 38 l-13 -3 l7 -10 Z" fill="#C62828"/><text x="234.0" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">× 2</text></svg></div></div></li>
+<li>Multiplier par 8, c’est <strong>doubler trois fois</strong>, car 8 = 2 × 2 × 2.<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> 13 × 8 : 13 → 26 → 52 → 104, en doublant à chaque fois. Donc 13 × 8 = 104.</p><div class="fig" style="text-align:center"><svg viewBox="0 0 429 76" width="429" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>13 × 8 : on double trois fois : 26, 52, 104</title><text x="64.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">13 × 8</text><text x="186.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">26</text><text x="282.0" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">52</text><text x="384.5" y="62" text-anchor="middle" font-size="26" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">104</text><path d="M102 36 Q138.0 2 170 32" fill="none" stroke="#C62828" stroke-width="2.3"/><path d="M174 38 l-13 -3 l7 -10 Z" fill="#C62828"/><text x="138.0" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">× 2</text><path d="M198 36 Q234.0 2 266 32" fill="none" stroke="#C62828" stroke-width="2.3"/><path d="M270 38 l-13 -3 l7 -10 Z" fill="#C62828"/><text x="234.0" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">× 2</text><path d="M294 36 Q330.0 2 362 32" fill="none" stroke="#C62828" stroke-width="2.3"/><path d="M366 38 l-13 -3 l7 -10 Z" fill="#C62828"/><text x="330.0" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">× 2</text></svg></div></div></li>
+</ul>
+</div>
+</section><section id="sec-D"><h2><span class="lettre">D&nbsp;:</span> <span>Calculer un produit du type <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">13 \times 7</annotation></semantics></math> par distributivité (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">10 \times 7 + 3 \times 7</annotation></semantics></math>)</span></h2><div class="box methode"><div class="box-h">Méthode — Décomposer pour multiplier</div>
+<p>Pour multiplier un nombre à deux chiffres, on peut le <strong>découper</strong> en <strong style="color:#C62828">dizaines</strong> et en <strong style="color:#2E7D32">unités</strong>, multiplier chaque morceau, puis additionner.</p>
+<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> 13 × 7 = <strong style="color:#C62828">10</strong> × 7 + <strong style="color:#2E7D32">3</strong> × 7 = <strong style="color:#C62828">70</strong> + <strong style="color:#2E7D32">21</strong> = <strong>91</strong>.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 500 230" width="440" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>13 × 7 : 10 × 7 = 70 et 3 × 7 = 21, puis 70 + 21 = 91</title><text x="250" y="40" text-anchor="middle" font-size="30" font-weight="bold" font-family="Calibri,Carlito,sans-serif"><tspan fill="#C62828">1</tspan><tspan fill="#2E7D32">3</tspan><tspan fill="#222"> × 7</tspan></text><line x1="236" y1="50" x2="150.6" y2="94.5" stroke="#C62828" stroke-width="2.6"/><path d="M140 100 L147.9 89.1 L153.4 99.8 Z" fill="#C62828"/><line x1="254" y1="50" x2="349.1" y2="94.9" stroke="#2E7D32" stroke-width="2.6"/><path d="M360 100 L346.6 100.3 L351.7 89.5 Z" fill="#2E7D32"/><text x="168" y="70" text-anchor="end" font-size="15" font-style="italic" fill="#C62828" font-family="Calibri,Carlito,sans-serif">1 dizaine = 10</text><text x="332" y="70" font-size="15" font-style="italic" fill="#2E7D32" font-family="Calibri,Carlito,sans-serif">3 unités = 3</text><text x="130" y="128" text-anchor="middle" font-size="26" font-weight="bold" font-family="Calibri,Carlito,sans-serif"><tspan fill="#C62828">10</tspan><tspan fill="#222"> × 7 = </tspan><tspan fill="#C62828">70</tspan></text><text x="370" y="128" text-anchor="middle" font-size="26" font-weight="bold" font-family="Calibri,Carlito,sans-serif"><tspan fill="#2E7D32">3</tspan><tspan fill="#222"> × 7 = </tspan><tspan fill="#2E7D32">21</tspan></text><line x1="170" y1="140" x2="222.1" y2="175.3" stroke="#C62828" stroke-width="2.6"/><path d="M232 182 L218.7 180.2 L225.4 170.3 Z" fill="#C62828"/><line x1="330" y1="140" x2="277.9" y2="175.3" stroke="#2E7D32" stroke-width="2.6"/><path d="M268 182 L274.6 170.3 L281.3 180.2 Z" fill="#2E7D32"/><text x="250" y="214" text-anchor="middle" font-size="28" font-weight="bold" font-family="Calibri,Carlito,sans-serif"><tspan fill="#C62828">70</tspan><tspan fill="#222"> + </tspan><tspan fill="#2E7D32">21</tspan><tspan fill="#222"> = 91</tspan></text></svg></div>
+<p>Autre façon de le voir : l’aire d’un rectangle de 13 sur 7, découpé en un rectangle de 10 sur 7 et un rectangle de 3 sur 7.</p>
+<div class="fig" style="text-align:center">
+<svg viewBox="0 0 330 96" width="330" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="200" height="70" fill="#FDECEC" stroke="#C62828" stroke-width="2"/> <rect x="220" y="20" width="90" height="70" fill="#EAF5EA" stroke="#2E7D32" stroke-width="2"/> <g font-family="Calibri,Carlito,sans-serif" font-size="15" text-anchor="middle"> <text x="120" y="14" fill="#C62828">10</text><text x="265" y="14" fill="#2E7D32">3</text><text x="8" y="60">7</text> <text x="120" y="60" fill="#C62828" font-weight="bold">10 × 7 = 70</text><text x="265" y="60" fill="#2E7D32" font-weight="bold">3 × 7 = 21</text> </g>
+</svg>
+</div></div>
+</div>
+<div class="box astuce"><div class="box-h">Astuce</div>
+<p>On peut aussi « dépasser puis enlever » : on <strong style="color:#2E7D32">arrondit</strong> au nombre rond au-dessus, puis on <strong style="color:#C62828">enlève ce qu’on a pris en trop</strong>.</p>
+<div class="ex"><p><span class="ex-t">Exemple&nbsp;:</span> 19 × 6 = <strong style="color:#2E7D32">20 × 6</strong> <strong style="color:#C62828">− 6</strong> = <strong style="color:#2E7D32">120</strong> <strong style="color:#C62828">− 6</strong> = <strong>114</strong>.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 660 206" width="640" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>19 × 6 : un rectangle de 20 sur 6 (120) moins une bande de 1 sur 6 (6), soit 114</title><defs><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#C62828" stroke-width="2"/></pattern></defs><rect x="40" y="30" width="342" height="96" fill="#EAF5EA" stroke="#2E7D32" stroke-width="2"/><rect x="382" y="30" width="18" height="96" fill="#FDECEC" stroke="#C62828" stroke-width="2"/><rect x="382" y="30" width="18" height="96" fill="url(#hach)" opacity=".55"/><rect x="40" y="30" width="360" height="96" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-dasharray="0"/><path d="M40 16 H400" stroke="#2E7D32" stroke-width="1.5"/><path d="M40 11 v10 M400 11 v10" stroke="#2E7D32" stroke-width="1.5"/><text x="220.0" y="10" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32" font-family="Calibri,Carlito,sans-serif">20</text><text x="30" y="83.0" text-anchor="end" font-size="16" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">6</text><text x="211.0" y="74.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32" font-family="Calibri,Carlito,sans-serif">20 × 6 = 120</text><text x="211.0" y="96.0" text-anchor="middle" font-size="14" font-style="italic" fill="#2E7D32" font-family="Calibri,Carlito,sans-serif">(tout le grand rectangle)</text><path d="M391.0 132 C391.0 156, 431.0 156, 451.0 156" fill="none" stroke="#C62828" stroke-width="2"/><text x="455.0" y="161" font-size="15" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">1 × 6 = 6 en trop : on l’enlève</text><text x="220.0" y="192" text-anchor="middle" font-size="19" font-weight="bold" font-family="Calibri,Carlito,sans-serif"><tspan fill="#222">19 × 6 = </tspan><tspan fill="#2E7D32">120</tspan><tspan fill="#C62828"> − 6</tspan><tspan fill="#222"> = 114</tspan></text></svg></div></div>
+</div>
+</section>
+<footer><h3>Sources</h3><p>Cours rédigé à partir des notions présentées sur :</p><ul><li><a href="https://ecolefacile.fr/cours-multiplication-ce2.html" target="_blank" rel="noopener">ecolefacile — Multiplication CE2 (tables, propriétés, astuces de calcul mental)</a></li><li><a href="https://ecolefacile.fr/cours-calcul-cp.html" target="_blank" rel="noopener">ecolefacile — Calcul CP (doubles et moitiés)</a></li><li><a href="https://ecolefacile.fr/cours-calcul-ce1.html" target="_blank" rel="noopener">ecolefacile — Calcul CE1 (calcul mental : arrondir et ajuster, décomposer)</a></li><li><a href="https://ecolefacile.fr/cours-calcul-ce2.html" target="_blank" rel="noopener">ecolefacile — Calcul CE2 (tables de 1 à 9)</a></li></ul></footer>
+</main>
+<script>(function () {
+  var cle = "avalider:bases:1.3";
+  var b = document.getElementById("valider");
+  var memoire = {};
+  function lire() {
+    try { var v = window.localStorage.getItem(cle); if (v !== null) return v !== "off"; } catch (e) {}
+    return memoire[cle] !== "off";
+  }
+  function ecrire(allume) {
+    var v = allume ? "on" : "off";
+    memoire[cle] = v;
+    try { window.localStorage.setItem(cle, v); } catch (e) {}
+  }
+  function afficher(allume) {
+    b.classList.toggle("on", allume);
+    b.setAttribute("aria-pressed", allume ? "true" : "false");
+    b.title = allume ? "Document à valider (cliquer pour l'éteindre)" : "Document validé (cliquer pour le rallumer)";
+  }
+  afficher(lire());
+  b.addEventListener("click", function () { var n = !lire(); ecrire(n); afficher(n); });
+})();
+</script>
+</body>
+</html>

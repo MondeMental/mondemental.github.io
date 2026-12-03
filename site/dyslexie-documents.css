@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Mode « Lecture facilitée » (dyslexie) — documents HTML (cours, programmes…)
+   --------------------------------------------------------------------------
+   Feuille AJOUTÉE à la volée par le site (site/dyslexie.js) dans les cadres de
+   DOCUMENTS (.cadre-doc) seulement — jamais dans les pages interactives ni
+   d'exercices, qui gardent leur police. Aucun fichier de Connaissances n'est
+   modifié. Documentation : documentation technique/dyslexie.md
+
+   Deux variantes, par une classe sur <html> du document :
+     html.dyslexie              police OpenDyslexic + espacements
+     html.dyslexie-espacement   espacements seuls (police d'origine)
+   Les adresses des polices sont relatives à CETTE feuille (site/), donc valables
+   depuis n'importe quel cadre.
+   ========================================================================== */
+
+@font-face { font-family: "OpenDyslexic MM"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Bold-Italic.woff2") format("woff2"); }
+
+/* ---- Police (variante « police OpenDyslexic ») ----
+   Police en !important : les cours la donnent à plusieurs classes (titres
+   d'encadrés…). Exclusions dans :where() pour garder une priorité faible aux
+   autres réglages de ce mode (taille dans les tableaux…). Formules, figures et code exclus (D3).
+   Taille : OpenDyslexic est déjà bien plus grande que Calibri à taille égale
+   (hauteur des minuscules 0,56 contre 0,47). font-size-adjust ramène la hauteur
+   des minuscules à 0,50 de la taille du texte, soit environ +7 % par rapport à la
+   police d'origine des cours, sans changer la taille des éléments exclus. */
+html.dyslexie body,
+html.dyslexie body :where(*:not(math, math *, svg, svg *, code, code *, pre, pre *, kbd, samp, input, textarea, select, #valider, #valider *)) {
+  font-family: "OpenDyslexic MM", Calibri, Carlito, Arial, sans-serif !important;
+  font-size-adjust: 0.5;
+}
+/* Ce qui hériterait sinon d'OpenDyslexic garde la police d'origine du cours, relevée par
+   le script avant le changement (--mm-police-origine) : figures SVG (leurs textes sans
+   police propre) et bouton « À valider » du cours (local seulement). Les formules (math),
+   le code (code, pre, kbd, samp) ont leur propre police par défaut et n'héritent pas. */
+html.dyslexie :is(svg, #valider) {
+  font-family: var(--mm-police-origine, inherit) !important;
+  font-size-adjust: none;
+}
+
+/* ---- Espacements (les deux variantes) ----
+   OpenDyslexic est déjà très espacée par construction : on ajoute peu entre les lettres
+   avec elle, davantage avec la police d'origine (variante « espacements seuls »). */
+html:is(.dyslexie, .dyslexie-espacement) body {
+  line-height: 1.7;
+}
+html.dyslexie body { letter-spacing: .01em; word-spacing: .1em; }
+html.dyslexie-espacement body { letter-spacing: .05em; word-spacing: .16em; }
+html:is(.dyslexie, .dyslexie-espacement) :is(p, li, dd, dt, td, th, blockquote, figcaption, label) {
+  line-height: 1.7 !important;
+}
+/* paragraphes justifiés → alignés à gauche (les espaces irréguliers gênent la lecture) */
+html:is(.dyslexie, .dyslexie-espacement) :is(p, li, dd, blockquote, div)[style*="justify"],
+html:is(.dyslexie, .dyslexie-espacement) [align="justify"] {
+  text-align: left !important;
+}
+
+/* ---- Exclusions (D3) : formules, figures, code gardent police, taille et espacements ---- */
+html:is(.dyslexie, .dyslexie-espacement) :is(math, svg, code, pre, kbd, samp) {
+  letter-spacing: normal;
+  word-spacing: normal;
+  font-size-adjust: none;
+}
+html:is(.dyslexie, .dyslexie-espacement) :is(math, svg) * {
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+
+/* ---- Ligne qui porte le bouton « À valider » du cours (titre + bouton, en flex sans
+   retour à la ligne) : avec OpenDyslexic, le titre peut s'élargir ; le bouton passe
+   alors sous le titre au lieu d'élargir la page. ---- */
+html.dyslexie :has(> #valider) { flex-wrap: wrap; }
+
+/* ---- Tableaux : OpenDyslexic est très large ; dans une colonne étroite (colonnes fixes
+   de 16 à 20 % du cours 1.7), un mot trop long est coupé plutôt que de déborder sur la
+   cellule voisine (toutes largeurs d'écran). ---- */
+html:is(.dyslexie, .dyslexie-espacement) :is(td, th) {
+  letter-spacing: .01em; word-spacing: .06em;
+  hyphens: auto; overflow-wrap: break-word;
+}
+
+/* ---- Petits écrans (D5) : complète mobile-documents.css ----
+   OpenDyslexic est très large : espacements réduits dans les tableaux, et un mot
+   trop long pour sa cellule peut être coupé plutôt que d'élargir le tableau. */
+@media (max-width: 800px) {
+  html:is(.dyslexie, .dyslexie-espacement) body { letter-spacing: .02em; word-spacing: .08em; }
+  html:is(.dyslexie, .dyslexie-espacement) :is(td, th) {
+    letter-spacing: 0; word-spacing: .04em; line-height: 1.5 !important;
+    hyphens: auto; overflow-wrap: break-word; padding: 4px 4px;
+  }
+  /* police un peu plus petite dans les cellules (hauteur des lettres proche de la
+     police d'origine des cours) */
+  html.dyslexie :is(td, th), html.dyslexie :is(td, th) :where(*:not(svg, svg *, math, math *)) { font-size-adjust: 0.42; }
+  /* dernier recours : un tableau encore trop large défile dans son propre cadre au lieu
+     d'élargir la page (le navigateur ne sait pas toujours couper les mots français) */
+  html.dyslexie table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* ---- Impression : mêmes règles (rien de spécifique à l'écran ci-dessus, sauf le
+   bloc « petits écrans ») ; le choix des modes imprimés est fait par le site. ---- */

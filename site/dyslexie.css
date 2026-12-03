@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Mode « Lecture facilitée » (dyslexie) — interface du site
+   (html.dyslexie ou html.dyslexie-espacement sur le site lui-même)
+   Les documents sont adaptés par dyslexie-documents.css, ajoutée à la volée dans
+   chaque cadre de document par dyslexie.js. Le menu « Accessibilité » est dans
+   style.css. Documentation : documentation technique/dyslexie.md
+   ========================================================================== */
+
+@font-face { font-family: "OpenDyslexic MM"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic MM"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("polices/opendyslexic/OpenDyslexic-Bold-Italic.woff2") format("woff2"); }
+
+/* Police de l'interface (arbre, recherche, fil d'Ariane, boutons, titres) */
+html.dyslexie body,
+html.dyslexie body :is(button, input, select, textarea) {
+  font-family: "OpenDyslexic MM", Calibri, Carlito, Arial, sans-serif;
+  font-size-adjust: 0.5;
+}
+html.dyslexie code, html.dyslexie pre { font-family: Consolas, "Courier New", monospace; font-size-adjust: none; }
+
+/* Espacements légers (l'interface est dense : moins que dans les documents) */
+html:is(.dyslexie, .dyslexie-espacement) body { letter-spacing: .02em; word-spacing: .08em; }
+html:is(.dyslexie, .dyslexie-espacement) #arbre { line-height: 1.6; }

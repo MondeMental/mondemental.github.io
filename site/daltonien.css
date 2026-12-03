@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Mode daltonien — interface du site (html.daltonien)
+   Les couleurs des documents HTML sont adaptées par daltonien-documents.css,
+   ajoutée à la volée dans chaque cadre par daltonien.js.
+   ========================================================================== */
+
+/* ---- Barre du haut (le réglage est dans le menu « Accessibilité », style.css) ---- */
+.barre-haut { display: flex; align-items: center; gap: 12px; padding: 0 24px 0 0; border-bottom: 1px solid var(--ligne); background: var(--papier); }
+.barre-haut #fil { flex: 1; border-bottom: none; }
+
+@media print { .accessibilite { display: none !important; } .barre-haut { display: none !important; } }
+body.impression .barre-haut { display: none !important; }
+
+/* ---- Interface adaptée ---- */
+/* L'accent bleu-indigo du site (#3b5bdb, contraste 5,3:1) convient déjà : il est conservé. */
+/* Étoile « à valider » : or foncé (contraste 4:1 au lieu de 1,8:1) + contour */
+html.daltonien .a-valider { color: #A87500; text-shadow: 0 0 1px #5c4000; }
+/* Liens du fil d'Ariane : soulignés, pas seulement colorés */
+html.daltonien #fil a { text-decoration: underline; }
+/* Onglet sans page associée : barré en pointillés en plus du gris */
+html.daltonien .onglet.sans-page:not(.actif) { text-decoration: underline dotted; }
+/* Messages d'erreur : rouge foncé + symbole */
+html.daltonien .vide[style*="c92a2a"]::before { content: "⚠\FE0E\00a0"; }

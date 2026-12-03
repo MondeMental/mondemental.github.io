@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Petits écrans — ajouté à la volée dans chaque cadre de document (.cadre-doc) et de
+   page interactive ou d'exercices (.cadre-interactif) par site/app.js
+   (ajouterFeuilleMobile), en local comme sur le site publié. Les cours ne sont pas
+   modifiés.
+   La condition porte sur la largeur du CADRE (pas de la fenêtre) : sur ordinateur, le
+   cadre fait plus de 800 px dès que la fenêtre dépasse ~1150 px, et rien ne change.
+   ========================================================================== */
+@media (max-width:800px){
+  /* tableaux en colonnes fixes (ex. 16 à 20 % avec des SVG de 120 px) : largeur
+     calculée d'après le contenu, pour que rien ne déborde du cadre */
+  table[style*=fixed]{table-layout:auto!important}
+  /* dessins dans les tableaux : réduits avec l'écran, entre 56 et 120 px */
+  td svg,th svg{max-width:100%;height:auto;width:clamp(56px,18vw,120px)}
+  td,th{hyphens:auto;padding:4px 6px}
+}

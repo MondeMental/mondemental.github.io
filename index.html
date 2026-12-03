@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monde Mental</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+  <link rel="stylesheet" href="site/style.css?v=20261203193453">
+  <link rel="stylesheet" href="site/daltonien.css?v=20261203193453">
+  <link rel="stylesheet" href="site/dyslexie.css?v=20261203193453">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <aside id="barre">
+    <header>
+      <a href="#/" class="titre">Monde Mental</a>
+      <input id="recherche" type="search" placeholder="Rechercher un document…" autocomplete="off">
+    </header>
+    <nav id="arbre" aria-label="Arborescence des connaissances"></nav>
+    <footer id="pied"></footer>
+  </aside>
+
+  <main>
+    <div class="barre-haut">
+      <!-- Téléphone : ouvre la liste des documents (cachée sur petit écran) -->
+      <button id="bouton-menu" type="button" aria-controls="barre" aria-expanded="false" aria-label="Documents" title="Documents">☰</button>
+      <div id="fil" aria-label="Fil d'Ariane"></div>
+      <!-- Site publié : recharge sans cache (montré par app.js en mode publié) -->
+      <button id="bouton-recharger" type="button" hidden aria-label="Recharger la page" title="Recharger la page (dernière version du site)">↻ <span class="texte">Recharger</span></button>
+      <!-- Menu « Accessibilité » : mode daltonien et lecture facilitée (site/accessibilite.js) -->
+      <div class="accessibilite" id="accessibilite">
+        <button id="bouton-accessibilite" type="button" aria-expanded="false" aria-controls="menu-accessibilite">
+          <span class="icone" aria-hidden="true">👁</span><span class="texte">Accessibilité</span><span class="etat"></span>
+        </button>
+        <div id="menu-accessibilite" class="menu-accessibilite" role="group" aria-label="Options d'accessibilité" hidden tabindex="-1">
+          <label class="choix"><input type="checkbox" id="choix-daltonien"> <span><b>Mode daltonien</b>
+            <small>Couleurs adaptées aux daltonismes ; le contenu ne change pas.</small></span></label>
+          <label class="choix"><input type="checkbox" id="choix-dyslexie"> <span><b>Lecture facilitée (dyslexie)</b>
+            <small>Pour les cours : texte plus aéré.</small></span></label>
+          <div class="variantes" role="radiogroup" aria-label="Lecture facilitée">
+            <label><input type="radio" name="variante-dyslexie" value="police" checked> Police OpenDyslexic et espacements</label>
+            <label><input type="radio" name="variante-dyslexie" value="espacements"> Espacements seuls</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="contenu"></div>
+  </main>
+  <div id="voile" hidden></div>
+
+  <!-- Données : liste des documents (régénérée par le serveur à chaque chargement) -->
+  <script>window.MONDE_MENTAL_MODE = "publie"; window.MONDE_MENTAL_VERSION = "20261203193453";</script>
+  <script src="site/arborescence.js?v=20261203193453"></script>
+  <!-- Registre des pages interactives (document → page) -->
+  <script src="site/pages-interactives/registre.js?v=20261203193453"></script>
+  <!-- Registre des pages d'exercices (cours du programme → page) -->
+  <script src="site/exercices/registre.js?v=20261203193453"></script>
+  <script src="site/app.js?v=20261203193453"></script>
+  <!-- Accessibilité : modes daltonien et lecture facilitée, sans toucher au contenu -->
+  <script src="site/daltonien.js?v=20261203193453"></script>
+  <script src="site/dyslexie.js?v=20261203193453"></script>
+  <script src="site/accessibilite.js?v=20261203193453"></script>
+</body>
+</html>

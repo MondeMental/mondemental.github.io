@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.7 - Espace et géométrie</title>
+<style>:root{--bleu:#1F5FA8;--bleuclair:#E8F0FA;--vert:#2E7D32;--vertclair:#EAF5EA;--orange:#D9730D;--orangeclair:#FDF1E4;--rouge:#C62828;--rougeclair:#FDECEC;--gris:#666;--grisclair:#F3F4F6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;color:#1d1d1f;background:#fff}
+math{font-size:1.05em}
+.side{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;background:var(--bleuclair);border-right:2px solid var(--bleu);padding:22px 14px 30px}
+.side-t{font-weight:700;color:var(--bleu);font-size:1.15em;margin-bottom:14px}
+.side a{display:flex;gap:9px;align-items:flex-start;text-decoration:none;color:var(--bleu);font-size:.86em;line-height:1.3;padding:5px 6px;border-radius:6px;margin-bottom:4px}
+.side a:hover{background:#d6e4f6}
+.side .lettre{flex:none;display:inline-block;min-width:22px;text-align:center;background:var(--bleu);color:#fff;font-weight:700;border-radius:3px;padding:1px 0}
+main{margin-left:250px;max-width:900px;padding:26px 40px 60px}
+header{margin-bottom:10px}
+.etape{color:var(--gris);font-size:.9em}
+.titre-ligne{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{color:var(--bleu);font-size:1.75em;margin:.2em 0 .4em}
+#valider{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:.95em;padding:7px 16px;border-radius:999px;cursor:pointer;border:2px solid #b8b8b8;background:#f1f1f1;color:#8a8a8a;transition:all .15s}
+#valider .voyant{width:12px;height:12px;border-radius:50%;background:#c4c4c4}
+#valider.on{background:var(--orangeclair);border-color:var(--orange);color:var(--orange)}
+#valider.on .voyant{background:var(--orange);box-shadow:0 0 6px 2px rgba(217,115,13,.6)}
+section{scroll-margin-top:16px;margin:26px 0 30px}
+h2{display:flex;gap:.4em;color:var(--bleu);font-size:1.2em;margin:0 0 12px;padding-bottom:5px;border-bottom:2px solid var(--bleuclair)}
+h2 .lettre{flex:none;min-width:2em}
+h3{color:var(--bleu);font-size:1.05em;margin:16px 0 6px}
+p{margin:.45em 0}
+ul,ol{margin:.35em 0 .35em 0;padding-left:1.4em}
+li{margin:.15em 0}
+.box{border-radius:8px;margin:12px 0;padding:0 14px 10px;border:1.5px solid}
+.box-h{font-weight:700;margin:0 -14px 8px;padding:5px 14px;border-radius:6px 6px 0 0;color:#fff}
+.def,.regle,.prop,.vocab{border-color:var(--bleu);background:var(--bleuclair)}
+.def .box-h,.regle .box-h,.prop .box-h,.vocab .box-h{background:var(--bleu)}
+.methode,.astuce{border-color:var(--orange);background:var(--orangeclair)}
+.methode .box-h,.astuce .box-h{background:var(--orange)}
+.exemple{border-color:#9fbbe0;background:#fff}
+.exemple .box-h{background:#fff;color:var(--bleu);border-bottom:1px solid #d5e2f3}
+.attention{border-color:var(--rouge);border-width:2px;background:#fff}
+.attention .box-h{background:var(--rouge)}
+.remarque{border-color:#c9c9c9;background:var(--grisclair)}
+.remarque .box-h{background:#8a8a8a}
+.retenir{border-color:var(--vert);background:var(--vertclair)}
+.retenir .box-h{background:var(--vert)}
+.vide{color:var(--gris);font-style:italic;background:var(--grisclair);border:1px dashed #c9c9c9;border-radius:6px;padding:8px 12px}
+.manque{color:var(--gris);font-style:italic;font-size:.92em;border-left:3px solid #c9c9c9;padding:2px 10px;margin-top:10px}
+table{border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid #9fb6d6;padding:5px 12px;text-align:center}
+th{background:var(--bleuclair);color:var(--bleu)}
+.c-num{color:var(--vert);font-weight:700}.c-den{color:var(--rouge);font-weight:700}
+.c-b{color:var(--bleu);font-weight:700}.c-o{color:var(--orange);font-weight:700}.c-r{color:var(--rouge);font-weight:700}.c-v{color:var(--vert);font-weight:700}
+.fig{text-align:center;margin:10px 0}
+.fig svg{max-width:100%;height:auto}
+.fig .leg{font-size:.85em;color:var(--gris)}
+footer{margin-top:40px;padding-top:10px;border-top:1px solid #ddd;font-size:.85em;color:var(--gris)}
+footer h3{color:var(--gris);font-size:1em;margin:0 0 4px}
+footer a{color:var(--bleu)}
+@media (max-width:800px){.side{position:static;width:auto;border-right:none;border-bottom:2px solid var(--bleu)}main{margin-left:0;padding:16px}}
+@media print{.side,#valider{display:none}main{margin-left:0;max-width:none;padding:0}section{break-inside:auto}.box{break-inside:avoid}}
+.pose{border-collapse:collapse;margin:8px 0 8px 10px;font-family:"Consolas","DejaVu Sans Mono",monospace;font-size:1.05em}
+.pose td{border:none;padding:0 5px;text-align:center;min-width:1.1em}
+.pose tr.res td{border-top:2px solid #333}
+.pose .ret{color:var(--rouge);font-size:.75em;vertical-align:bottom}
+.pose .op{color:var(--bleu);font-weight:700}
+.numeration td,.numeration th{min-width:3.2em}
+.cote{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.cote>div{flex:1 1 260px}
+.pyth{margin:8px auto;font-size:.92em}
+.pyth td,.pyth th{padding:3px 8px;min-width:2.3em}
+.pyth td.carre{background:#FDF1E4;font-weight:700;color:#D9730D}
+.theoreme{border-color:#5B3E96;background:#F2EEF9}
+.theoreme .box-h{background:#5B3E96}
+pre{background:#fff;border:1px solid #d5e2f3;border-left:4px solid var(--bleu);border-radius:6px;padding:8px 12px;font-size:.88em;line-height:1.45;overflow-x:auto}
+code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.92em}
+p code,li code,td code{background:#eef3fa;padding:0 4px;border-radius:3px}
+.interactif{border-color:#2E7D32;background:#F1F8F1}
+.interactif .box-h{background:#2E7D32}
+.s3d-aide{margin:.2em 0 .6em}
+.s3d-choix{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.s3d-choix button,.s3d-reset{font:inherit;font-size:.92em;padding:5px 12px;border-radius:16px;border:1.5px solid #2E7D32;background:#fff;color:#2E7D32;cursor:pointer}
+.s3d-choix button.actif{background:#2E7D32;color:#fff}
+.s3d-choix button:focus-visible,.s3d-reset:focus-visible,#s3d canvas:focus-visible{outline:3px solid #D9730D;outline-offset:2px}
+.s3d-zone{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+#s3d canvas{background:#fff;border:1px solid #cfe3cf;border-radius:8px;max-width:100%;height:auto;touch-action:none;cursor:grab}
+#s3d canvas:active{cursor:grabbing}
+.s3d-info{flex:1;min-width:200px}
+.s3d-nom{font-weight:700;color:#1F5FA8;font-size:1.1em;margin-bottom:4px}
+.s3d-carac{margin:0 0 6px;padding-left:1.2em}
+.s3d-exemple{font-style:italic;color:#555;margin-bottom:10px}
+.s3d-info label{display:block;margin:4px 0;cursor:pointer}
+.s3d-reset{margin-top:6px}
+@media print{.s3d-choix,.s3d-info label,.s3d-reset,.s3d-aide{display:none}}
+.ex{margin:.5em 0 .6em 1.1em;color:#4f6587;font-style:italic}
+.ex>:first-child{margin-top:0}
+.ex p{margin:.25em 0}
+.ex .ex-t{font-style:italic;color:#4f6587}
+.ex table,.ex .fig{font-style:normal;color:#1d1d1f}
+.ex.espace p{margin:.45em 0;line-height:1.7}
+.box .ex + .ex{margin-top:1.2em}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Sommaire">
+<div class="side-t">Sommaire</div>
+<a href="#sec-A"><span class="lettre">A</span><span class="txt">Figures planes : carré, rectangle, triangle, triangle rectangle, losange, cercle</span></a><a href="#sec-B"><span class="lettre">B</span><span class="txt">Solides : reconnaître cube, boule, pavé, cône, pyramide, cylindre</span></a><a href="#sec-C"><span class="lettre">C</span><span class="txt">Instruments : tracer à la règle, à l’équerre, au compas</span></a><a href="#sec-D"><span class="lettre">D</span><span class="txt">Symétrie : repérer et tracer des axes de symétrie</span></a><a href="#sec-E"><span class="lettre">E</span><span class="txt">Repérage : vocabulaire de position</span></a>
+</nav>
+<main>
+<header>
+<div class="etape">Étape 1 — Nombres entiers et premières grandeurs</div>
+<div class="titre-ligne"><h1>1.7 - Espace et géométrie</h1>
+<button id="valider" type="button" class="on" aria-pressed="true"><span class="voyant"></span>À valider</button></div>
+</header>
+<section id="sec-A"><h2><span class="lettre">A&nbsp;:</span> <span>Figures planes : carré, rectangle, triangle, triangle rectangle, losange, cercle ; leurs propriétés de côtés et d’angles droits</span></h2><div class="box def"><div class="box-h">Définition — Figures planes</div>
+<ul>
+<li>Un <strong>polygone</strong> est une figure fermée formée de segments (ses <strong>côtés</strong>). Le point où deux côtés se rejoignent est un <strong>sommet</strong>.</li>
+<li>Un <strong>triangle</strong> a 3 côtés, un <strong>quadrilatère</strong> en a 4.</li>
+</ul>
+</div>
+<p style="text-align:center"><em>Sur les dessins, le petit carré rouge code un <strong>angle droit</strong> ; les petits traits identiques indiquent des <strong>côtés de même longueur</strong>.<br>Par exemple, le carré a <strong>4 côtés de même longueur</strong> (un petit trait sur chaque côté) et chacun de ses angles est un <strong>angle droit</strong> (un petit carré rouge dans chaque coin).</em></p>
+<table style="width:100%;table-layout:fixed"><colgroup><col style="width:16%"/><col style="width:20%"/><col style="width:36%"/><col style="width:28%"/></colgroup>
+<thead><tr class="header"><th style="text-align: center;">Figure</th><th style="text-align: center;">Dessin</th><th style="text-align: left;">Côtés</th><th style="text-align: center;">Exemple de la vie courante</th></tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Carré</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Carré</title><polygon points="30,15 100,15 100,85 30,85" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M30.0 24.0 L39.0 24.0 L39.0 15.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M91.0 15.0 L91.0 24.0 L100.0 24.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M100.0 76.0 L91.0 76.0 L91.0 85.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M39.0 85.0 L39.0 76.0 L30.0 76.0" fill="none" stroke="#C62828" stroke-width="1.8"/><line x1="65.0" y1="10.0" x2="65.0" y2="20.0" stroke="#222" stroke-width="1.8"/><line x1="105.0" y1="50.0" x2="95.0" y2="50.0" stroke="#222" stroke-width="1.8"/><line x1="65.0" y1="90.0" x2="65.0" y2="80.0" stroke="#222" stroke-width="1.8"/><line x1="25.0" y1="50.0" x2="35.0" y2="50.0" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">4 côtés de même longueur et 4 angles droits</td>
+<td style="text-align: center;">un carreau de carrelage</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Rectangle</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Rectangle</title><polygon points="12,25 108,25 108,78 12,78" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M12.0 34.0 L21.0 34.0 L21.0 25.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M99.0 25.0 L99.0 34.0 L108.0 34.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M108.0 69.0 L99.0 69.0 L99.0 78.0" fill="none" stroke="#C62828" stroke-width="1.8"/><path d="M21.0 78.0 L21.0 69.0 L12.0 69.0" fill="none" stroke="#C62828" stroke-width="1.8"/><line x1="60.0" y1="20.0" x2="60.0" y2="30.0" stroke="#222" stroke-width="1.8"/><line x1="60.0" y1="83.0" x2="60.0" y2="73.0" stroke="#222" stroke-width="1.8"/><line x1="113.0" y1="49.5" x2="103.0" y2="49.5" stroke="#222" stroke-width="1.8"/><line x1="113.0" y1="53.5" x2="103.0" y2="53.5" stroke="#222" stroke-width="1.8"/><line x1="7.0" y1="53.5" x2="17.0" y2="53.5" stroke="#222" stroke-width="1.8"/><line x1="7.0" y1="49.5" x2="17.0" y2="49.5" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">4 côtés et 4 angles droits ; les côtés opposés ont la même longueur</td>
+<td style="text-align: center;">une feuille de papier, une porte</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Losange</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Losange</title><polygon points="60,8 102,50 60,92 18,50" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="84.5" y1="25.5" x2="77.5" y2="32.5" stroke="#222" stroke-width="1.8"/><line x1="84.5" y1="74.5" x2="77.5" y2="67.5" stroke="#222" stroke-width="1.8"/><line x1="35.5" y1="74.5" x2="42.5" y2="67.5" stroke="#222" stroke-width="1.8"/><line x1="35.5" y1="25.5" x2="42.5" y2="32.5" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">4 côtés de même longueur.<br><strong style="color:#C62828">Attention</strong> : le losange n’est pas forcément un carré (ses angles ne sont pas forcément droits).</td>
+<td style="text-align: center;">un cerf-volant, le panneau «&nbsp;route prioritaire&nbsp;»</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Triangle rectangle</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle rectangle</title><polygon points="20,85 100,85 20,20" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M29.0 85.0 L29.0 76.0 L20.0 76.0" fill="none" stroke="#C62828" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">3 côtés, dont deux forment un angle droit</td>
+<td style="text-align: center;">une équerre</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Triangle isocèle</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle isocèle</title><polygon points="60,10 98,88 22,88" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="83.5" y1="46.8" x2="74.5" y2="51.2" stroke="#222" stroke-width="1.8"/><line x1="36.5" y1="46.8" x2="45.5" y2="51.2" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">3 côtés, dont 2 de même longueur</td>
+<td style="text-align: center;">le toit d’une maison vu de face</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Triangle équilatéral</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle équilatéral</title><polygon points="60,22.717967697244916 100,92 20,92" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="84.3" y1="54.9" x2="75.7" y2="59.9" stroke="#222" stroke-width="1.8"/><line x1="60.0" y1="97.0" x2="60.0" y2="87.0" stroke="#222" stroke-width="1.8"/><line x1="35.7" y1="54.9" x2="44.3" y2="59.9" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">3 côtés de même longueur</td>
+<td style="text-align: center;">un panneau «&nbsp;danger&nbsp;»</td>
+</tr>
+</tbody>
+</table>
+<div class="box def"><div class="box-h">Définition — Le cercle</div>
+<p>Un <strong>cercle</strong> est formé de tous les points situés à la <strong>même distance</strong> d’un point, son <strong style="color:#2E7D32">centre</strong>.</p>
+<p>On n’emploie pas le mot « côté » pour un cercle : par définition, il n’en a <strong>pas</strong>. C’est une seule ligne courbe.</p>
+<p>Il est en revanche important de connaître ses <strong>3 éléments</strong> :</p>
+<ul>
+<li>le <strong style="color:#2E7D32">centre</strong> : le point au milieu du cercle ;</li>
+<li>un <strong style="color:#1F5FA8">rayon</strong> : un segment qui va du centre jusqu’au cercle ;</li>
+<li>un <strong style="color:#D9730D">diamètre</strong> : un segment qui traverse le cercle en passant par le centre. Il mesure <strong>deux fois le rayon</strong>.</li>
+</ul>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 500 330" width="500" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Un cercle avec son centre, un rayon et un diamètre</title><circle cx="230" cy="165" r="115" fill="#E8F0FA" stroke="#222" stroke-width="3"/><line x1="135.8" y1="231.0" x2="324.2" y2="99.0" stroke="#D9730D" stroke-width="4"/><line x1="230" y1="165" x2="230" y2="280" stroke="#1F5FA8" stroke-width="4"/><circle cx="230" cy="165" r="6" fill="#2E7D32" stroke="#fff" stroke-width="2"/><text x="40" y="70" font-size="20" font-weight="bold" fill="#2E7D32" font-family="Calibri,Carlito,sans-serif">le centre</text><line x1="95.0" y1="78.0" x2="212.7" y2="153.1" stroke="#2E7D32" stroke-width="2"/><path d="M222.0 159.0 L210.0 157.3 L215.4 148.9 Z" fill="#2E7D32"/><text x="365" y="260" font-size="20" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">un rayon</text><line x1="363.0" y1="252.0" x2="245.9" y2="237.6" stroke="#1F5FA8" stroke-width="2"/><path d="M235.0 236.3 L246.5 232.7 L245.3 242.6 Z" fill="#1F5FA8"/><text x="6" y="213" font-size="20" font-weight="bold" fill="#D9730D" font-family="Calibri,Carlito,sans-serif">un diamètre</text><line x1="106" y1="206" x2="153.0" y2="210.1" stroke="#D9730D" stroke-width="2"/><path d="M164 211 L152.6 215.0 L153.5 205.1 Z" fill="#D9730D"/><text x="300" y="318" text-anchor="middle" font-size="16" font-style="italic" fill="#555" font-family="Calibri,Carlito,sans-serif">le cercle : une seule ligne courbe, sans côté</text></svg></div>
+</div>
+</section><section id="sec-B"><h2><span class="lettre">B&nbsp;:</span> <span>Solides : reconnaître cube, boule, pavé, cône, pyramide, cylindre ; les décrire (faces, sommets, arêtes) ; reconnaître un patron de cube</span></h2><div class="box def"><div class="box-h">Définition — Solides</div>
+<p>Un <strong>solide</strong> est un objet en volume (il a une épaisseur). Il est limité par des <strong>faces</strong> ; deux faces se rejoignent sur une <strong>arête</strong> ; les arêtes se rejoignent en des <strong>sommets</strong>.</p>
+<p>Autrement dit, un solide est une figure géométrique <strong>en 3 dimensions</strong> : il a une <strong>longueur</strong>, une <strong>largeur</strong> et une <strong>hauteur</strong>.</p>
+</div>
+<p style="text-align:center"><em>Sur les dessins, les arêtes cachées sont dessinées en pointillés.</em></p>
+<table style="width:100%;table-layout:fixed">
+<colgroup><col style="width:16%"/><col style="width:20%"/><col style="width:36%"/><col style="width:28%"/></colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Solide</th>
+<th style="text-align: center;">Dessin</th>
+<th style="text-align: left;">Faces</th>
+<th style="text-align: center;">Exemple de la vie courante</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Cube</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Cube</title><path d="M28 32 L50 14 L100 14 L78 32 Z" fill="#C9DCF4"/><path d="M78 82 L100 64 L100 14 L78 32 Z" fill="#C9DCF4"/><rect x="28" y="32" width="50" height="50" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><line x1="28" y1="32" x2="50" y2="14" stroke="#222" stroke-width="1.8"/><line x1="50" y1="14" x2="100" y2="14" stroke="#222" stroke-width="1.8"/><line x1="100" y1="14" x2="100" y2="64" stroke="#222" stroke-width="1.8"/><line x1="78" y1="32" x2="100" y2="14" stroke="#222" stroke-width="1.8"/><line x1="78" y1="82" x2="100" y2="64" stroke="#222" stroke-width="1.8"/><line x1="28" y1="82" x2="50" y2="64" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="50" y1="64" x2="100" y2="64" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="50" y1="64" x2="50" y2="14" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/></svg></td>
+<td style="text-align: left;">6 faces carrées identiques, 12 arêtes, 8 sommets</td>
+<td style="text-align: center;">un dé</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Pavé droit</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Pavé droit</title><path d="M14 40 L36 24 L106 24 L84 40 Z" fill="#C9DCF4"/><path d="M84 78 L106 62 L106 24 L84 40 Z" fill="#C9DCF4"/><rect x="14" y="40" width="70" height="38" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><line x1="14" y1="40" x2="36" y2="24" stroke="#222" stroke-width="1.8"/><line x1="36" y1="24" x2="106" y2="24" stroke="#222" stroke-width="1.8"/><line x1="106" y1="24" x2="106" y2="62" stroke="#222" stroke-width="1.8"/><line x1="84" y1="40" x2="106" y2="24" stroke="#222" stroke-width="1.8"/><line x1="84" y1="78" x2="106" y2="62" stroke="#222" stroke-width="1.8"/><line x1="14" y1="78" x2="36" y2="62" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="36" y1="62" x2="106" y2="62" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="36" y1="62" x2="36" y2="24" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/></svg></td>
+<td style="text-align: left;">6 faces rectangulaires, 12 arêtes, 8 sommets</td>
+<td style="text-align: center;">une boîte à chaussures</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Cylindre</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Cylindre</title><path d="M28 22 V80 A32 9 0 0 0 92 80 V22" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><path d="M28 80 A32 9 0 0 1 92 80" fill="none" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><ellipse cx="60" cy="22" rx="32" ry="9" fill="#C9DCF4" stroke="#222" stroke-width="1.8"/></svg></td>
+<td style="text-align: left;">2 disques et une surface courbe</td>
+<td style="text-align: center;">une boîte de conserve</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Cône</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Cône</title><path d="M28 80 L60 12 L92 80 A32 9 0 0 1 28 80 Z" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><path d="M28 80 A32 9 0 0 1 92 80" fill="none" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/></svg></td>
+<td style="text-align: left;">1 disque et une surface courbe</td>
+<td style="text-align: center;">un cornet de glace</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Boule</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Boule</title><circle cx="60" cy="50" r="36" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><path d="M24 50 A36 10 0 0 0 96 50" fill="none" stroke="#222" stroke-width="1.4"/><path d="M24 50 A36 10 0 0 1 96 50" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="4 3"/><ellipse cx="48" cy="38" rx="9" ry="6" fill="#fff" opacity=".6"/></svg></td>
+<td style="text-align: left;">une seule surface courbe</td>
+<td style="text-align: center;">un ballon</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Pyramide</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Pyramide à base carrée</title><path d="M20 80 L80 80 L58 12 Z" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><path d="M80 80 L100 62 L58 12 Z" fill="#C9DCF4" stroke="#222" stroke-width="1.8"/><line x1="20" y1="80" x2="40" y2="62" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="40" y1="62" x2="100" y2="62" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="40" y1="62" x2="58" y2="12" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/></svg></td>
+<td style="text-align: left;">une base et des faces triangulaires</td>
+<td style="text-align: center;">une tente</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Prisme droit</strong></td>
+<td style="text-align: center;"><svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg" role="img"><title>Prisme droit à base triangulaire</title><path d="M70 82 L104 64 L78 22 L44 40 Z" fill="#C9DCF4" stroke="#222" stroke-width="1.8"/><path d="M18 82 L70 82 L44 40 Z" fill="#E8F0FA" stroke="#222" stroke-width="1.8"/><line x1="18" y1="82" x2="52" y2="64" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="52" y1="64" x2="104" y2="64" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="52" y1="64" x2="78" y2="22" stroke="#222" stroke-width="1.8" stroke-dasharray="4 3"/></svg></td>
+<td style="text-align: left;">2 bases triangulaires et 3 faces rectangulaires, 9 arêtes, 6 sommets</td>
+<td style="text-align: center;">un toit, une barre de chocolat triangulaire</td>
+</tr>
+</tbody>
+</table>
+</section><section id="sec-C"><h2><span class="lettre">C&nbsp;:</span> <span>Instruments : tracer à la règle, à l’équerre, au compas ; vérifier un alignement</span></h2><div class="box def"><div class="box-h">Définition — Droites perpendiculaires et parallèles</div>
+<ul>
+<li>Deux droites <strong>perpendiculaires</strong> se coupent en formant un <strong>angle droit</strong>.</li>
+<li>Deux droites <strong>parallèles</strong> ne se coupent jamais : l’écart entre elles reste le même.</li>
+</ul>
+</div>
+<div class="fig">
+<svg viewBox="0 0 330 110" width="330" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#1F5FA8" stroke-width="2"><line x1="10" y1="60" x2="150" y2="60"/><line x1="80" y1="5" x2="80" y2="85"/> <line x1="180" y1="30" x2="320" y2="10"/><line x1="180" y1="90" x2="320" y2="70"/></g> <path d="M80 48 h12 v12" stroke="#C62828" stroke-width="1.5" fill="none"/> <g font-family="Calibri,Carlito,sans-serif" font-size="13" text-anchor="middle" fill="#1F5FA8"><text x="80" y="102">perpendiculaires</text><text x="250" y="105">parallèles</text></g>
+</svg>
+</div>
+<div class="box methode"><div class="box-h">Méthode — Utiliser les instruments</div>
+<ul>
+<li><strong>La règle</strong> sert à tracer des droites et à mesurer des longueurs (on place le <strong>0</strong> au début du segment).
+<div class="ex"><p><span class="ex-t">Illustration&nbsp;:</span> pour mesurer un segment, on place le 0 de la règle à une extrémité et on lit la graduation à l’autre extrémité : ici, 6 cm.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 470 136" width="440" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Une règle graduée en centimètres : le 0 est placé au début d’un segment de 6 cm</title><rect x="16" y="40" width="428" height="58" rx="4" fill="#FFF4C2" stroke="#222" stroke-width="2"/><line x1="30" y1="40" x2="30" y2="62" stroke="#222" stroke-width="1.4"/><text x="30" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">0</text><line x1="34" y1="40" x2="34" y2="48" stroke="#222" stroke-width="0.8"/><line x1="38" y1="40" x2="38" y2="48" stroke="#222" stroke-width="0.8"/><line x1="42" y1="40" x2="42" y2="48" stroke="#222" stroke-width="0.8"/><line x1="46" y1="40" x2="46" y2="48" stroke="#222" stroke-width="0.8"/><line x1="50" y1="40" x2="50" y2="54" stroke="#222" stroke-width="0.8"/><line x1="54" y1="40" x2="54" y2="48" stroke="#222" stroke-width="0.8"/><line x1="58" y1="40" x2="58" y2="48" stroke="#222" stroke-width="0.8"/><line x1="62" y1="40" x2="62" y2="48" stroke="#222" stroke-width="0.8"/><line x1="66" y1="40" x2="66" y2="48" stroke="#222" stroke-width="0.8"/><line x1="70" y1="40" x2="70" y2="62" stroke="#222" stroke-width="1.4"/><text x="70" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">1</text><line x1="74" y1="40" x2="74" y2="48" stroke="#222" stroke-width="0.8"/><line x1="78" y1="40" x2="78" y2="48" stroke="#222" stroke-width="0.8"/><line x1="82" y1="40" x2="82" y2="48" stroke="#222" stroke-width="0.8"/><line x1="86" y1="40" x2="86" y2="48" stroke="#222" stroke-width="0.8"/><line x1="90" y1="40" x2="90" y2="54" stroke="#222" stroke-width="0.8"/><line x1="94" y1="40" x2="94" y2="48" stroke="#222" stroke-width="0.8"/><line x1="98" y1="40" x2="98" y2="48" stroke="#222" stroke-width="0.8"/><line x1="102" y1="40" x2="102" y2="48" stroke="#222" stroke-width="0.8"/><line x1="106" y1="40" x2="106" y2="48" stroke="#222" stroke-width="0.8"/><line x1="110" y1="40" x2="110" y2="62" stroke="#222" stroke-width="1.4"/><text x="110" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">2</text><line x1="114" y1="40" x2="114" y2="48" stroke="#222" stroke-width="0.8"/><line x1="118" y1="40" x2="118" y2="48" stroke="#222" stroke-width="0.8"/><line x1="122" y1="40" x2="122" y2="48" stroke="#222" stroke-width="0.8"/><line x1="126" y1="40" x2="126" y2="48" stroke="#222" stroke-width="0.8"/><line x1="130" y1="40" x2="130" y2="54" stroke="#222" stroke-width="0.8"/><line x1="134" y1="40" x2="134" y2="48" stroke="#222" stroke-width="0.8"/><line x1="138" y1="40" x2="138" y2="48" stroke="#222" stroke-width="0.8"/><line x1="142" y1="40" x2="142" y2="48" stroke="#222" stroke-width="0.8"/><line x1="146" y1="40" x2="146" y2="48" stroke="#222" stroke-width="0.8"/><line x1="150" y1="40" x2="150" y2="62" stroke="#222" stroke-width="1.4"/><text x="150" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">3</text><line x1="154" y1="40" x2="154" y2="48" stroke="#222" stroke-width="0.8"/><line x1="158" y1="40" x2="158" y2="48" stroke="#222" stroke-width="0.8"/><line x1="162" y1="40" x2="162" y2="48" stroke="#222" stroke-width="0.8"/><line x1="166" y1="40" x2="166" y2="48" stroke="#222" stroke-width="0.8"/><line x1="170" y1="40" x2="170" y2="54" stroke="#222" stroke-width="0.8"/><line x1="174" y1="40" x2="174" y2="48" stroke="#222" stroke-width="0.8"/><line x1="178" y1="40" x2="178" y2="48" stroke="#222" stroke-width="0.8"/><line x1="182" y1="40" x2="182" y2="48" stroke="#222" stroke-width="0.8"/><line x1="186" y1="40" x2="186" y2="48" stroke="#222" stroke-width="0.8"/><line x1="190" y1="40" x2="190" y2="62" stroke="#222" stroke-width="1.4"/><text x="190" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">4</text><line x1="194" y1="40" x2="194" y2="48" stroke="#222" stroke-width="0.8"/><line x1="198" y1="40" x2="198" y2="48" stroke="#222" stroke-width="0.8"/><line x1="202" y1="40" x2="202" y2="48" stroke="#222" stroke-width="0.8"/><line x1="206" y1="40" x2="206" y2="48" stroke="#222" stroke-width="0.8"/><line x1="210" y1="40" x2="210" y2="54" stroke="#222" stroke-width="0.8"/><line x1="214" y1="40" x2="214" y2="48" stroke="#222" stroke-width="0.8"/><line x1="218" y1="40" x2="218" y2="48" stroke="#222" stroke-width="0.8"/><line x1="222" y1="40" x2="222" y2="48" stroke="#222" stroke-width="0.8"/><line x1="226" y1="40" x2="226" y2="48" stroke="#222" stroke-width="0.8"/><line x1="230" y1="40" x2="230" y2="62" stroke="#222" stroke-width="1.4"/><text x="230" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">5</text><line x1="234" y1="40" x2="234" y2="48" stroke="#222" stroke-width="0.8"/><line x1="238" y1="40" x2="238" y2="48" stroke="#222" stroke-width="0.8"/><line x1="242" y1="40" x2="242" y2="48" stroke="#222" stroke-width="0.8"/><line x1="246" y1="40" x2="246" y2="48" stroke="#222" stroke-width="0.8"/><line x1="250" y1="40" x2="250" y2="54" stroke="#222" stroke-width="0.8"/><line x1="254" y1="40" x2="254" y2="48" stroke="#222" stroke-width="0.8"/><line x1="258" y1="40" x2="258" y2="48" stroke="#222" stroke-width="0.8"/><line x1="262" y1="40" x2="262" y2="48" stroke="#222" stroke-width="0.8"/><line x1="266" y1="40" x2="266" y2="48" stroke="#222" stroke-width="0.8"/><line x1="270" y1="40" x2="270" y2="62" stroke="#222" stroke-width="1.4"/><text x="270" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">6</text><line x1="274" y1="40" x2="274" y2="48" stroke="#222" stroke-width="0.8"/><line x1="278" y1="40" x2="278" y2="48" stroke="#222" stroke-width="0.8"/><line x1="282" y1="40" x2="282" y2="48" stroke="#222" stroke-width="0.8"/><line x1="286" y1="40" x2="286" y2="48" stroke="#222" stroke-width="0.8"/><line x1="290" y1="40" x2="290" y2="54" stroke="#222" stroke-width="0.8"/><line x1="294" y1="40" x2="294" y2="48" stroke="#222" stroke-width="0.8"/><line x1="298" y1="40" x2="298" y2="48" stroke="#222" stroke-width="0.8"/><line x1="302" y1="40" x2="302" y2="48" stroke="#222" stroke-width="0.8"/><line x1="306" y1="40" x2="306" y2="48" stroke="#222" stroke-width="0.8"/><line x1="310" y1="40" x2="310" y2="62" stroke="#222" stroke-width="1.4"/><text x="310" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">7</text><line x1="314" y1="40" x2="314" y2="48" stroke="#222" stroke-width="0.8"/><line x1="318" y1="40" x2="318" y2="48" stroke="#222" stroke-width="0.8"/><line x1="322" y1="40" x2="322" y2="48" stroke="#222" stroke-width="0.8"/><line x1="326" y1="40" x2="326" y2="48" stroke="#222" stroke-width="0.8"/><line x1="330" y1="40" x2="330" y2="54" stroke="#222" stroke-width="0.8"/><line x1="334" y1="40" x2="334" y2="48" stroke="#222" stroke-width="0.8"/><line x1="338" y1="40" x2="338" y2="48" stroke="#222" stroke-width="0.8"/><line x1="342" y1="40" x2="342" y2="48" stroke="#222" stroke-width="0.8"/><line x1="346" y1="40" x2="346" y2="48" stroke="#222" stroke-width="0.8"/><line x1="350" y1="40" x2="350" y2="62" stroke="#222" stroke-width="1.4"/><text x="350" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">8</text><line x1="354" y1="40" x2="354" y2="48" stroke="#222" stroke-width="0.8"/><line x1="358" y1="40" x2="358" y2="48" stroke="#222" stroke-width="0.8"/><line x1="362" y1="40" x2="362" y2="48" stroke="#222" stroke-width="0.8"/><line x1="366" y1="40" x2="366" y2="48" stroke="#222" stroke-width="0.8"/><line x1="370" y1="40" x2="370" y2="54" stroke="#222" stroke-width="0.8"/><line x1="374" y1="40" x2="374" y2="48" stroke="#222" stroke-width="0.8"/><line x1="378" y1="40" x2="378" y2="48" stroke="#222" stroke-width="0.8"/><line x1="382" y1="40" x2="382" y2="48" stroke="#222" stroke-width="0.8"/><line x1="386" y1="40" x2="386" y2="48" stroke="#222" stroke-width="0.8"/><line x1="390" y1="40" x2="390" y2="62" stroke="#222" stroke-width="1.4"/><text x="390" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">9</text><line x1="394" y1="40" x2="394" y2="48" stroke="#222" stroke-width="0.8"/><line x1="398" y1="40" x2="398" y2="48" stroke="#222" stroke-width="0.8"/><line x1="402" y1="40" x2="402" y2="48" stroke="#222" stroke-width="0.8"/><line x1="406" y1="40" x2="406" y2="48" stroke="#222" stroke-width="0.8"/><line x1="410" y1="40" x2="410" y2="54" stroke="#222" stroke-width="0.8"/><line x1="414" y1="40" x2="414" y2="48" stroke="#222" stroke-width="0.8"/><line x1="418" y1="40" x2="418" y2="48" stroke="#222" stroke-width="0.8"/><line x1="422" y1="40" x2="422" y2="48" stroke="#222" stroke-width="0.8"/><line x1="426" y1="40" x2="426" y2="48" stroke="#222" stroke-width="0.8"/><line x1="430" y1="40" x2="430" y2="62" stroke="#222" stroke-width="1.4"/><text x="430" y="80" text-anchor="middle" font-size="13" fill="#222" font-family="Calibri,Carlito,sans-serif">10</text><line x1="30" y1="28" x2="270" y2="28" stroke="#1F5FA8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="28" r="4" fill="#1F5FA8"/><circle cx="270" cy="28" r="4" fill="#1F5FA8"/><text x="150" y="18" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">segment de 6 cm</text><path d="M30 118 V104" stroke="#C62828" stroke-width="2"/><path d="M30 100 l-5 9 h10 Z" fill="#C62828"/><text x="38" y="128" font-size="14" font-style="italic" fill="#C62828" font-family="Calibri,Carlito,sans-serif">le 0 au début du segment</text></svg></div></div></li>
+<li><strong>L’équerre</strong> sert à vérifier ou à tracer un <strong>angle droit</strong> : on place un côté de l’angle droit de l’équerre le long de la droite, puis on trace le long de l’autre côté.
+<div class="ex"><p><span class="ex-t">Illustration&nbsp;:</span> on place l’angle droit de l’équerre contre la droite, puis on trace le long de l’autre côté : on obtient une droite perpendiculaire.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 420 200" width="380" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Une équerre posée contre une droite : on trace une perpendiculaire le long de l’autre côté de l’angle droit</title><line x1="20" y1="150" x2="380" y2="150" stroke="#222" stroke-width="2.5"/><text x="372" y="168" font-size="14" font-style="italic" fill="#555" font-family="Calibri,Carlito,sans-serif">la droite</text><path d="M120 150 V20 L260 150 Z" fill="#C9DCF4" fill-opacity=".75" stroke="#222" stroke-width="2"/><path d="M140 130 V62 L208 130 Z" fill="#fff" stroke="#222" stroke-width="1.2"/><path d="M120 136 h14 v14" fill="#FDECEC" stroke="#C62828" stroke-width="2.2"/><line x1="114" y1="10" x2="114" y2="150" stroke="#1F5FA8" stroke-width="3.5" stroke-linecap="round"/><text x="104" y="60" text-anchor="end" font-size="14" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">on trace</text><text x="104" y="77" text-anchor="end" font-size="14" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">le long</text><text x="104" y="94" text-anchor="end" font-size="14" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">de ce côté</text><text x="200" y="188" text-anchor="middle" font-size="14" font-style="italic" fill="#C62828" font-family="Calibri,Carlito,sans-serif">l’angle droit de l’équerre, contre la droite</text></svg></div></div></li>
+<li><strong>Le compas</strong> sert à tracer des cercles et à reporter des longueurs : la pointe sur le centre, l’écartement égal au rayon.
+<div class="ex"><p><span class="ex-t">Illustration&nbsp;:</span> on pique la pointe sur le centre, on règle l’écartement sur le rayon, puis on tourne pour que la mine trace le cercle.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 470 200" width="380" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Un compas : la pointe sur le centre, l’écartement égal au rayon, la mine trace le cercle</title><circle cx="210" cy="120" r="70" fill="none" stroke="#1F5FA8" stroke-width="2.5" stroke-dasharray="0"/><line x1="210" y1="120" x2="280" y2="120" stroke="#C62828" stroke-width="2.5"/><text x="290" y="136" font-size="14" font-weight="bold" fill="#C62828" font-family="Calibri,Carlito,sans-serif">écartement = rayon</text><line x1="210" y1="120" x2="245" y2="30" stroke="#777" stroke-width="5" stroke-linecap="round"/><line x1="280" y1="114" x2="245" y2="30" stroke="#777" stroke-width="5" stroke-linecap="round"/><path d="M277 106 l3 8 l3 -8 Z" fill="#F2B26E" stroke="#222" stroke-width="1"/><rect x="239" y="10" width="12" height="22" rx="3" fill="#555"/><circle cx="210" cy="120" r="3.5" fill="#222"/><path d="M206 123 L134 178" stroke="#222" stroke-width="1.2"/><text x="132" y="192" text-anchor="end" font-size="14" font-weight="bold" fill="#222" font-family="Calibri,Carlito,sans-serif">la pointe sur le centre</text><text x="290" y="110" font-size="14" font-style="italic" fill="#555" font-family="Calibri,Carlito,sans-serif">la mine trace le cercle</text></svg></div></div></li>
+</ul>
+</div>
+</section><section id="sec-D"><h2><span class="lettre">D&nbsp;:</span> <span>Symétrie : repérer et tracer des axes de symétrie ; compléter une figure symétrique</span></h2><div class="box def"><div class="box-h">Définition — Symétrie axiale</div>
+<p>Une figure a un <strong>axe de symétrie</strong> si, quand on la <strong>plie</strong> le long de cette droite, les deux moitiés se <strong>superposent</strong> exactement.</p>
+</div>
+<p style="text-align:center"><em>Les axes de symétrie sont tracés en <strong style="color:#C62828">pointillés rouges</strong>.</em></p>
+<table style="width:100%;table-layout:fixed"><colgroup><col style="width:28%"/><col style="width:36%"/><col style="width:36%"/></colgroup>
+<thead><tr class="header"><th style="text-align: center;">Figure</th><th style="text-align: center;">Nombre d’axes de symétrie</th><th style="text-align: center;">Les axes de symétrie</th></tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>Carré</strong></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Carré : 4 axes de symétrie</title><polygon points="30,15 100,15 100,85 30,85" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="65.0" y1="1.0" x2="65.0" y2="99.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="16.0" y1="50.0" x2="114.0" y2="50.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="20.1" y1="5.1" x2="109.9" y2="94.9" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="109.9" y1="5.1" x2="20.1" y2="94.9" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Rectangle</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Rectangle : 2 axes de symétrie</title><polygon points="12,25 108,25 108,78 12,78" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="60.0" y1="11.0" x2="60.0" y2="92.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="-2.0" y1="51.5" x2="122.0" y2="51.5" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Losange</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Losange : 2 axes de symétrie</title><polygon points="60,8 102,50 60,92 18,50" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="60.0" y1="-6.0" x2="60.0" y2="106.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="4.0" y1="50.0" x2="116.0" y2="50.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Triangle rectangle</strong></td>
+<td style="text-align: center;">0 (sauf s’il est aussi isocèle : 1)</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle rectangle quelconque : aucun axe de symétrie</title><polygon points="20,85 100,85 20,20" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M29.0 85.0 L29.0 76.0 L20.0 76.0" fill="none" stroke="#C62828" stroke-width="1.8"/></svg></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Triangle isocèle</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle isocèle : 1 axe de symétrie</title><polygon points="60,10 98,88 22,88" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="60.0" y1="-4.0" x2="60.0" y2="102.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Triangle équilatéral</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Triangle équilatéral : 3 axes de symétrie</title><polygon points="60,22.717967697244916 100,92 20,92" fill="#E8F0FA" stroke="#222" stroke-width="2" stroke-linejoin="round"/><line x1="60.0" y1="8.7" x2="60.0" y2="106.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="112.1" y1="99.0" x2="27.9" y2="50.4" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="7.9" y1="99.0" x2="92.1" y2="50.4" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Cercle</strong></td>
+<td style="text-align: center;">une infinité (tous ses diamètres)</td>
+<td style="text-align: center;"><svg viewBox="-10 -12 140 124" width="130" height="115" xmlns="http://www.w3.org/2000/svg" role="img"><title>Cercle : une infinité d’axes de symétrie (tous ses diamètres)</title><circle cx="60" cy="50" r="40" fill="#E8F0FA" stroke="#222" stroke-width="2"/><line x1="12.0" y1="50.0" x2="108.0" y2="50.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="18.4" y1="26.0" x2="101.6" y2="74.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="36.0" y1="8.4" x2="84.0" y2="91.6" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="60.0" y1="2.0" x2="60.0" y2="98.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="84.0" y1="8.4" x2="36.0" y2="91.6" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/><line x1="101.6" y1="26.0" x2="18.4" y2="74.0" stroke="#C62828" stroke-width="2" stroke-dasharray="6 4"/></svg></td>
+</tr>
+</tbody>
+</table>
+
+<div class="box methode"><div class="box-h">Méthode — Compléter une figure par symétrie sur quadrillage</div>
+<ol type="1">
+<li>Pour chaque point de la figure, on <strong>compte les carreaux</strong> qui le séparent de l’axe.</li>
+<li>On reporte <strong>le même nombre de carreaux</strong> de l’autre côté de l’axe, en restant sur la même ligne.</li>
+<li>On relie les points obtenus dans le même ordre que sur la figure de départ.</li>
+</ol>
+</div>
+<div class="fig" style="text-align:center">
+<svg viewBox="-8 -8 696 136" width="680" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Trois figures complétées par symétrie sur quadrillage</title><g stroke="#DDD" stroke-width="1"><path d="M0 0v120M20 0v120M40 0v120M60 0v120M80 0v120M100 0v120M120 0v120M140 0v120M160 0v120M180 0v120M200 0v120M0 0h200M0 20h200M0 40h200M0 60h200M0 80h200M0 100h200M0 120h200"/></g><line x1="100" y1="-6" x2="100" y2="126" stroke="#C62828" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="100,20 40,40 60,100 100,100" fill="#E8F0FA" stroke="#1F5FA8" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,20 160,40 140,100 100,100" fill="#FDF1E4" stroke="#D9730D" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#DDD" stroke-width="1"><path d="M240 0v120M260 0v120M280 0v120M300 0v120M320 0v120M340 0v120M360 0v120M380 0v120M400 0v120M420 0v120M440 0v120M240 0h200M240 20h200M240 40h200M240 60h200M240 80h200M240 100h200M240 120h200"/></g><line x1="234" y1="60" x2="446" y2="60" stroke="#C62828" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="280,60 300,20 360,20 400,60" fill="#E8F0FA" stroke="#1F5FA8" stroke-width="2.5" stroke-linejoin="round"/><polygon points="280,60 300,100 360,100 400,60" fill="#FDF1E4" stroke="#D9730D" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#DDD" stroke-width="1"><path d="M480 0v120M500 0v120M520 0v120M540 0v120M560 0v120M580 0v120M600 0v120M620 0v120M640 0v120M660 0v120M680 0v120M480 0h200M480 20h200M480 40h200M480 60h200M480 80h200M480 100h200M480 120h200"/></g><line x1="580" y1="-6" x2="580" y2="126" stroke="#C62828" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="520,100 560,100 560,60 540,30 520,60" fill="#E8F0FA" stroke="#1F5FA8" stroke-width="2.5" stroke-linejoin="round"/><polygon points="640,100 600,100 600,60 620,30 640,60" fill="#FDF1E4" stroke="#D9730D" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<div class="leg">
+Trois exemples : chaque figure bleue et son symétrique orange par rapport à l’axe rouge (vertical, horizontal, puis une figure qui ne touche pas l’axe).
+</div>
+</div>
+</div>
+</section><section id="sec-E"><h2><span class="lettre">E&nbsp;:</span> <span>Repérage : vocabulaire de position ; lire un plan ; coder un déplacement</span></h2><div class="box def"><div class="box-h">Définition — Se repérer dans un quadrillage</div>
+<p>On repère une <strong>case</strong> (ou un point) d’un quadrillage par <strong>deux informations</strong> : sa <strong>colonne</strong> (souvent une lettre) et sa <strong>ligne</strong> (souvent un nombre). On donne d’abord la colonne, puis la ligne.</p>
+<div class="ex espace"><p><span class="ex-t">Exemples&nbsp;:</span></p><p>La case <strong style="color:#D9730D">orange</strong> est dans la colonne C et la ligne 3 : c’est la case <strong style="color:#D9730D">(C ; 3)</strong>.</p><p>La case <strong style="color:#2E7D32">verte</strong> est la case <strong style="color:#2E7D32">(A ; 1)</strong>, tout en haut à gauche.</p><p>La case <strong style="color:#1F5FA8">bleue</strong> est la case <strong style="color:#1F5FA8">(E ; 2)</strong>.</p><p>La case <strong style="color:#5B3E96">violette</strong> est la case <strong style="color:#5B3E96">(B ; 5)</strong>.</p><p>Attention à l’ordre : on donne toujours <strong>d’abord la colonne</strong>, puis la ligne.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 230 210" width="260" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Quadrillage A à E et 1 à 5 avec quatre cases colorées</title><text x="57.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">A</text><text x="91.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">B</text><text x="125.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">C</text><text x="159.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">D</text><text x="193.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">E</text><text x="28" y="52.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">1</text><text x="28" y="86.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">2</text><text x="28" y="120.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">3</text><text x="28" y="154.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">4</text><text x="28" y="188.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">5</text><rect x="108" y="98" width="34" height="34" fill="#F2B26E" stroke="#D9730D" stroke-width="2.5"/><rect x="40" y="30" width="34" height="34" fill="#9CD39C" stroke="#2E7D32" stroke-width="2.5"/><rect x="176" y="64" width="34" height="34" fill="#9DC0EA" stroke="#1F5FA8" stroke-width="2.5"/><rect x="74" y="166" width="34" height="34" fill="#D7C6EE" stroke="#5B3E96" stroke-width="2.5"/><line x1="40" y1="30" x2="40" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="30" x2="210" y2="30" stroke="#888" stroke-width="1.2"/><line x1="74" y1="30" x2="74" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="64" x2="210" y2="64" stroke="#888" stroke-width="1.2"/><line x1="108" y1="30" x2="108" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="98" x2="210" y2="98" stroke="#888" stroke-width="1.2"/><line x1="142" y1="30" x2="142" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="132" x2="210" y2="132" stroke="#888" stroke-width="1.2"/><line x1="176" y1="30" x2="176" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="166" x2="210" y2="166" stroke="#888" stroke-width="1.2"/><line x1="210" y1="30" x2="210" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="200" x2="210" y2="200" stroke="#888" stroke-width="1.2"/></svg></div></div>
+<div class="ex espace"><p><span class="ex-t">Exemple — le jeu de la bataille navale (« touché-coulé »)&nbsp;:</span></p><p>Chaque joueur cache ses bateaux dans un quadrillage. À tour de rôle, on vise une case en donnant sa <strong>colonne</strong> puis sa <strong>ligne</strong>.</p><p>« D4 ? » : il n’y a rien, c’est <strong style="color:#1F5FA8">à l’eau</strong>. « E1 ? » : <strong style="color:#1F5FA8">à l’eau</strong>.</p><p>« B2 ? » : <strong style="color:#C62828">touché</strong> ! « B3 ? » : <strong style="color:#C62828">touché… coulé</strong> : les deux cases du bateau ont été trouvées.</p>
+<div class="fig" style="text-align:center"><svg viewBox="0 0 350 210" width="380" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><title>Bataille navale : bateau en B2 et B3, touché puis coulé ; tirs à l’eau en D4 et E1</title><text x="57.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">A</text><text x="91.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">B</text><text x="125.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">C</text><text x="159.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">D</text><text x="193.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">E</text><text x="28" y="52.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">1</text><text x="28" y="86.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">2</text><text x="28" y="120.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">3</text><text x="28" y="154.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">4</text><text x="28" y="188.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F5FA8" font-family="Calibri,Carlito,sans-serif">5</text><rect x="74" y="64" width="34" height="34" fill="#BDBDBD" stroke="#555" stroke-width="2.5"/><rect x="74" y="98" width="34" height="34" fill="#BDBDBD" stroke="#555" stroke-width="2.5"/><line x1="40" y1="30" x2="40" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="30" x2="210" y2="30" stroke="#888" stroke-width="1.2"/><line x1="74" y1="30" x2="74" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="64" x2="210" y2="64" stroke="#888" stroke-width="1.2"/><line x1="108" y1="30" x2="108" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="98" x2="210" y2="98" stroke="#888" stroke-width="1.2"/><line x1="142" y1="30" x2="142" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="132" x2="210" y2="132" stroke="#888" stroke-width="1.2"/><line x1="176" y1="30" x2="176" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="166" x2="210" y2="166" stroke="#888" stroke-width="1.2"/><line x1="210" y1="30" x2="210" y2="200" stroke="#888" stroke-width="1.2"/><line x1="40" y1="200" x2="210" y2="200" stroke="#888" stroke-width="1.2"/><path d="M81.0 71.0 L101.0 91.0 M101.0 71.0 L81.0 91.0" stroke="#C62828" stroke-width="4" stroke-linecap="round"/><path d="M81.0 105.0 L101.0 125.0 M101.0 105.0 L81.0 125.0" stroke="#C62828" stroke-width="4" stroke-linecap="round"/><circle cx="159.0" cy="149.0" r="7" fill="#1F5FA8"/><circle cx="193.0" cy="47.0" r="7" fill="#1F5FA8"/><g font-family="Calibri,Carlito,sans-serif" font-size="13"><path d="M262 52 l12 12 M274 52 l-12 12" stroke="#C62828" stroke-width="3.5" stroke-linecap="round"/><text x="282" y="63">touché</text><circle cx="268" cy="90" r="6" fill="#1F5FA8"/><text x="282" y="95">à l’eau</text><rect x="261" y="112" width="14" height="14" fill="#BDBDBD" stroke="#555" stroke-width="1.5"/><text x="282" y="124">bateau</text></g></svg></div></div>
+
+</div>
+<p class="manque">
+Lire un plan, le vocabulaire de position (devant, derrière, à gauche…) et coder un déplacement ne sont pas traités sur les sites de référence.
+</p>
+</section>
+<footer><h3>Sources</h3><p>Cours rédigé à partir des notions présentées sur :</p><ul><li><a href="https://ecolefacile.fr/cours-geometrie-cp.html" target="_blank" rel="noopener">ecolefacile — Géométrie CP (formes, solides)</a></li><li><a href="https://ecolefacile.fr/cours-geometrie-ce1.html" target="_blank" rel="noopener">ecolefacile — Géométrie CE1 (carré, rectangle, triangle, angle droit, règle et équerre)</a></li><li><a href="https://ecolefacile.fr/cours-geometrie-ce2.html" target="_blank" rel="noopener">ecolefacile — Géométrie CE2 (polygones, cercle, compas)</a></li><li><a href="https://ecolefacile.fr/cours-geometrie-cm2.html" target="_blank" rel="noopener">ecolefacile — Géométrie CM2 (se repérer dans un quadrillage)</a></li><li><a href="https://ecolefacile.fr/cours-symetrie-ce2.html" target="_blank" rel="noopener">ecolefacile — Symétrie CE2 (axe de symétrie, compléter une figure)</a></li><li><a href="https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme" target="_blank" rel="noopener">maths-et-tiques — 6e, chapitres « Droites parallèles et perpendiculaires », « Distances et cercles », « Triangles », « Quadrilatères », « Symétrie axiale », « Solides et volumes »</a></li></ul></footer>
+</main>
+<script>(function () {
+  var cle = "avalider:bases:1.7";
+  var b = document.getElementById("valider");
+  var memoire = {};
+  function lire() {
+    try { var v = window.localStorage.getItem(cle); if (v !== null) return v !== "off"; } catch (e) {}
+    return memoire[cle] !== "off";
+  }
+  function ecrire(allume) {
+    var v = allume ? "on" : "off";
+    memoire[cle] = v;
+    try { window.localStorage.setItem(cle, v); } catch (e) {}
+  }
+  function afficher(allume) {
+    b.classList.toggle("on", allume);
+    b.setAttribute("aria-pressed", allume ? "true" : "false");
+    b.title = allume ? "Document à valider (cliquer pour l'éteindre)" : "Document validé (cliquer pour le rallumer)";
+  }
+  afficher(lire());
+  b.addEventListener("click", function () { var n = !lire(); ecrire(n); afficher(n); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+:root {
+  --fond: #f7f5f0;
+  --papier: #ffffff;
+  --encre: #22252b;
+  --doux: #6b6f78;
+  --ligne: #e3dfd6;
+  --accent: #3b5bdb;
+  --accent-pale: #e7ecff;
+  --barre: 300px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; background: var(--fond); color: var(--encre); }
+
+/* ---- Barre latérale ---- */
+#barre {
+  width: var(--barre); flex-shrink: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--papier); border-right: 1px solid var(--ligne);
+}
+#barre header { padding: 18px 16px 12px; border-bottom: 1px solid var(--ligne); }
+.titre { display: block; font-size: 1.25rem; font-weight: 700; color: var(--encre); text-decoration: none; margin-bottom: 12px; letter-spacing: .02em; }
+#recherche { width: 100%; padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 6px; font: inherit; font-size: .9rem; }
+#recherche:focus { outline: 2px solid var(--accent-pale); border-color: var(--accent); }
+#arbre { flex: 1; overflow-y: auto; padding: 8px 6px 16px; font-size: .9rem; }
+#pied { padding: 10px 16px; font-size: .75rem; color: var(--doux); border-top: 1px solid var(--ligne); }
+
+#arbre ul { list-style: none; margin: 0; padding-left: 14px; }
+#arbre > ul { padding-left: 0; }
+#arbre li > ul { display: none; }
+#arbre li.ouvert > ul { display: block; }
+.ligne {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 8px; border-radius: 5px; cursor: pointer;
+  color: var(--encre); text-decoration: none; line-height: 1.3;
+}
+.ligne:hover { background: var(--fond); }
+.ligne.actif { background: var(--accent-pale); color: var(--accent); font-weight: 600; }
+.chevron { width: 12px; flex-shrink: 0; color: var(--doux); font-size: .7rem; transition: transform .15s; }
+li.ouvert > .ligne .chevron { transform: rotate(90deg); }
+.icone { flex-shrink: 0; }
+.nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-valider { flex-shrink: 0; color: #F5B800; font-size: .85em; line-height: 1; text-shadow: 0 0 1px #b88a00; margin-left: 4px; }
+.a-valider[hidden] { display: none; }
+.entete-doc h1 .a-valider { font-size: .6em; vertical-align: super; margin-left: 8px; }
+.pastille { margin-left: auto; font-size: .65rem; background: var(--accent); color: #fff; border-radius: 8px; padding: 1px 6px; }
+
+/* ---- Zone principale ---- */
+main { flex: 1; height: 100vh; display: flex; flex-direction: column; min-width: 0; }
+#fil { padding: 14px 24px; font-size: .9rem; color: var(--doux); border-bottom: 1px solid var(--ligne); background: var(--papier); }
+#fil a { color: var(--accent); text-decoration: none; }
+#fil a:hover { text-decoration: underline; }
+#fil .sep { margin: 0 6px; }
+#contenu { flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+#document { display: flex; flex-direction: column; }
+
+h1 { margin: 0; font-size: 1.5rem; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.carte {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px;
+  background: var(--papier); border: 1px solid var(--ligne); border-radius: 8px;
+  color: var(--encre); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.carte:hover { border-color: var(--accent); transform: translateY(-1px); }
+.carte .icone { font-size: 1.6rem; }
+.carte .nom { white-space: normal; font-weight: 500; }
+.carte .meta { font-size: .78rem; color: var(--doux); }
+
+.entete-doc { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete-doc h1 { flex: 1; min-width: 200px; }
+.bouton {
+  padding: 7px 12px; border: 1px solid var(--ligne); border-radius: 6px;
+  background: var(--papier); color: var(--encre); font: inherit; font-size: .85rem;
+  text-decoration: none; cursor: pointer;
+}
+.bouton:hover { border-color: var(--accent); color: var(--accent); }
+.bouton.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bouton.principal:hover { background: #2f4cc0; color: #fff; }
+.bouton:disabled { opacity: .7; cursor: progress; }
+.bouton.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---- Documents affichés dans la page ---- */
+.chargement { color: var(--doux); }
+.cadre-doc { width: 100%; height: calc(100vh - 150px); min-height: 420px; border: 1px solid var(--ligne); border-radius: 8px; background: var(--papier); }
+
+/* PDF : pages dessinées par pdf.js */
+.pdf { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.pdf-page {
+  position: relative; background: #fff; max-width: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 24px rgba(0,0,0,.06); border-radius: 2px;
+}
+.pdf-page canvas { display: block; }
+/* Couche de texte (sélection / copie) — reprise de pdf_viewer.css */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; transform-origin: 0 0; z-index: 0;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1; --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgba(59, 91, 219, .3); }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
+
+/* DOCX, Markdown, texte : rendu comme une feuille */
+.docx, .texte-doc {
+  width: 100%; max-width: 860px; align-self: center; padding: 48px 56px;
+  background: #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 24px rgba(0,0,0,.06);
+  line-height: 1.55; overflow-wrap: break-word;
+}
+pre.texte-doc { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+.docx img, .texte-doc img { max-width: 100%; height: auto; }
+.docx table, .texte-doc table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+.docx td, .texte-doc td, .texte-doc th { border: 1px solid var(--ligne); padding: 6px 8px; vertical-align: top; }
+.docx td > p:first-child { margin-top: 0; } .docx td > p:last-child { margin-bottom: 0; }
+.docx-boite { border: 1px solid var(--ligne); border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+.docx-math { font-family: "Cambria Math", "STIX Two Math", serif; font-style: italic; }
+.image-doc { max-width: 100%; max-height: 80vh; align-self: center; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.vide { padding: 40px; text-align: center; color: var(--doux); background: var(--papier); border: 1px dashed var(--ligne); border-radius: 8px; }
+
+/* Onglets Document / Page interactive */
+.onglets { display: inline-flex; border: 1px solid var(--ligne); border-radius: 8px; overflow: hidden; background: var(--papier); }
+.onglet { padding: 7px 14px; font-size: .88rem; color: var(--encre); text-decoration: none; }
+.onglet + .onglet { border-left: 1px solid var(--ligne); }
+.onglet:hover { color: var(--accent); }
+.onglet.actif { background: var(--accent); color: #fff; }
+.onglet.sans-page:not(.actif) { color: var(--doux); }
+
+.vue[hidden] { display: none !important; }
+#page-interactive { display: flex; flex-direction: column; flex: 1; min-height: 70vh; }
+.cadre-interactif { flex: 1; width: 100%; min-height: 75vh; border: 1px solid var(--ligne); border-radius: 8px; background: var(--papier); }
+
+/* ---- Bouton « À valider / Validé » du site (documents HTML sans bouton propre) ----
+   Même apparence que le bouton #valider des cours ; l'état est aussi écrit en texte. */
+.bouton-valider { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .85rem;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; border: 2px solid #b8b8b8; background: #f1f1f1; color: #6d6d6d; }
+.bouton-valider[hidden] { display: none; }
+.bouton-valider .voyant { width: 11px; height: 11px; border-radius: 50%; background: #c4c4c4; }
+.bouton-valider.on { background: #fdebd8; border-color: #d9730d; color: #a8550a; }
+.bouton-valider.on .voyant { background: #d9730d; box-shadow: 0 0 6px 2px rgba(217,115,13,.5); }
+.bouton-valider:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Site publié : cours en cours de fabrication (pas encore publié) ---- */
+.fabrication { background: var(--papier); border: 1px dashed var(--ligne); border-radius: 12px;
+  padding: 40px 24px; text-align: center; max-width: 640px; }
+.fabrication-icone { font-size: 3rem; line-height: 1; }
+.fabrication h2 { margin: 14px 0 8px; }
+.fabrication p { color: var(--doux); margin: 8px 0; }
+
+/* ---- Message bref en bas de l'écran (ex. « Ce cours n'est pas encore disponible ») ---- */
+#message-site { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 20px);
+  max-width: min(92vw, 520px); padding: 12px 18px; border-radius: 10px; background: #23262e; color: #fff;
+  font-size: .92rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; }
+#message-site.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Onglet « Publier en ligne » (site/publication.js, mode local seulement) ---- */
+#lien-publier { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+#lien-publier:hover { text-decoration: underline; }
+.publication { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
+.publication .doux, .pub-nb { color: var(--doux); }
+.publication h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.pub-bloc { background: var(--papier); border: 1px solid var(--ligne); border-radius: 10px; padding: 16px 18px; }
+.pub-etat { font-size: .9rem; }
+.pub-sauvegarde { font-weight: 400; font-size: .8rem; color: var(--doux); margin-left: 8px; }
+.pub-arbre { max-height: 55vh; overflow: auto; font-size: .9rem; }
+.pub-arbre ul { list-style: none; margin: 0; padding-left: 18px; }
+.pub-arbre > ul { padding-left: 0; }
+.pub-arbre li > ul { display: none; }
+.pub-arbre li.ouvert > ul { display: block; }
+.pub-ligne { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 5px; }
+.pub-ligne:hover { background: var(--fond); }
+.pub-ligne label { display: flex; align-items: center; gap: 4px; cursor: pointer; min-width: 0; }
+.pub-ligne input:disabled + .icone, .pub-ligne input:disabled ~ .nom { opacity: .55; }
+.pub-chevron { cursor: pointer; }
+.pub-arbre li.ouvert > .pub-ligne .chevron { transform: rotate(90deg); }
+.pub-nb { font-size: .75rem; }
+.pub-badge { font-size: .7rem; border-radius: 8px; padding: 1px 7px; border: 1px solid currentColor; white-space: nowrap; }
+.badge-inclus { color: #1b6e3a; background: #e6f4ea; font-weight: 600; }
+.badge-herite { color: #1b6e3a; }
+.badge-exclu, .badge-exclu-herite { color: #9c2b2b; text-decoration: line-through; }
+.badge-partiel { color: var(--doux); }
+.badge-nouveau { color: #8a5a00; background: #fff4d6; }
+.pub-legende { font-size: .8rem; margin: -4px 0 8px; }
+.pub-retard { margin-top: 8px; color: #7a4d00; background: #fff4d6; border-radius: 6px; padding: 8px 10px; }
+.pub-ajour { color: #1b6e3a; font-weight: 600; margin-left: 6px; }
+.pub-cours { border-left: 4px solid var(--ligne); padding: 2px 0 2px 12px; margin: 10px 0; }
+.pub-cours h3 { font-size: .95rem; margin: 0 0 4px; }
+.pub-cours ul { margin: 0; padding-left: 18px; max-height: 260px; overflow: auto; }
+.pub-cours.apparait { border-color: #1b6e3a; }
+.pub-cours.disparait { border-color: #9c2b2b; }
+.pub-cours.modifie { border-color: #0B5E8F; }
+.pub-archives { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.pub-archives li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* pastille sur « ☁ Publier en ligne » : le site en ligne n'est plus à jour */
+#lien-publier .pastille { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px;
+  background: #d9730d; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1.6; }
+.pub-option { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: .9rem; }
+.pub-rappel { font-size: .85rem; margin: 8px 0 0; }
+.pub-rapport { margin-top: 12px; font-size: .9rem; }
+.pub-rapport details { margin: 6px 0; }
+.pub-rapport summary { cursor: pointer; }
+.pub-rapport ul { margin: 6px 0; padding-left: 20px; max-height: 240px; overflow: auto; }
+.pub-erreur { color: #9c2b2b; background: #fdecec; border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; margin: 8px 0; }
+.pub-avertissement { color: #7a4d00; background: #fff4d6; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.pub-succes { color: #1b6e3a; background: #e6f4ea; border-radius: 6px; padding: 8px 10px; }
+.publication .bouton:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---- Menu « Accessibilité » (site/accessibilite.js) ----
+   État lisible sans la couleur : noms des modes actifs écrits à côté, coche, bordure épaisse. */
+.accessibilite { position: relative; flex-shrink: 0; }
+#bouton-accessibilite {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+  border: 1.5px solid var(--ligne); border-radius: 999px; background: var(--papier);
+  color: var(--encre); font: inherit; font-size: .82rem; cursor: pointer;
+}
+#bouton-accessibilite:hover { border-color: var(--accent); }
+#bouton-accessibilite:focus-visible, .menu-accessibilite input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#bouton-accessibilite .icone { font-size: 1.05em; line-height: 1; }
+#bouton-accessibilite .etat { font-size: .78rem; color: #0B5E8F; }
+#bouton-accessibilite .etat:empty { display: none; }
+#bouton-accessibilite.actif { border: 2px solid #0B5E8F; background: #E7F2F8; font-weight: 600; }
+#bouton-accessibilite.actif .icone::after { content: " ✓"; font-size: .85em; }
+.menu-accessibilite {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; width: min(92vw, 330px);
+  background: var(--papier); border: 1px solid var(--ligne); border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+  font-size: .88rem;
+}
+.menu-accessibilite[hidden] { display: none; }
+.menu-accessibilite .choix { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.menu-accessibilite .choix input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.menu-accessibilite .choix small { display: block; color: var(--doux); font-size: .8rem; margin-top: 2px; }
+.menu-accessibilite .variantes { display: flex; flex-direction: column; gap: 6px; padding-left: 28px; margin-top: -4px; }
+.menu-accessibilite .variantes label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.menu-accessibilite .variantes label.inactif { color: var(--doux); }
+
+/* ---- Fenêtre « Télécharger le PDF » : modes à appliquer (app.js, choisirModesImpression) ---- */
+#dialogue-impression { border: 1px solid var(--ligne); border-radius: 12px; padding: 18px 20px; width: min(92vw, 380px);
+  background: var(--papier); color: var(--encre); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+#dialogue-impression::backdrop { background: rgba(20,22,28,.35); }
+#dialogue-impression h2 { font-size: 1.05rem; margin: 0 0 6px; }
+#dialogue-impression p { margin: 0 0 12px; color: var(--doux); font-size: .88rem; }
+#dialogue-impression label { display: flex; gap: 10px; align-items: center; margin: 8px 0; cursor: pointer; }
+#dialogue-impression label input { width: 18px; height: 18px; }
+#dialogue-impression .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Boutons de la barre du haut : ☰ (téléphone) et ↻ Recharger (site publié) */
+#bouton-menu { display: none; }
+#bouton-menu, #bouton-recharger {
+  flex-shrink: 0; align-items: center; gap: 6px; padding: 5px 12px;
+  border: 1.5px solid var(--ligne); border-radius: 999px; background: var(--papier);
+  color: var(--encre); font: inherit; font-size: .82rem; cursor: pointer;
+}
+#bouton-recharger { display: inline-flex; }
+#bouton-recharger[hidden] { display: none; }
+#bouton-menu:hover, #bouton-recharger:hover { border-color: var(--accent); }
+#bouton-recharger:disabled { opacity: .6; cursor: progress; }
+#voile[hidden] { display: none; }
+h1, .carte .nom { overflow-wrap: anywhere; }
+.texte-doc pre { overflow-x: auto; }
+
+/* ---- Téléphone : la barre latérale devient un menu (☰), rien ne déborde en largeur ---- */
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  body { display: block; }
+  #barre {
+    position: fixed; z-index: 50; top: 0; left: 0; bottom: 0;
+    width: min(86vw, 340px); height: auto;
+    transform: translateX(-102%); transition: transform .2s ease;
+    box-shadow: 0 0 24px rgba(0,0,0,.18);
+  }
+  body.menu-ouvert #barre { transform: none; }
+  body.menu-ouvert { overflow: hidden; }
+  #voile { position: fixed; inset: 0; z-index: 40; background: rgba(20,22,28,.35); }
+  main { height: auto; min-height: 100vh; min-height: 100dvh; }
+
+  .barre-haut { position: sticky; top: 0; z-index: 30; gap: 6px; padding: 6px 10px; }
+  #bouton-menu { display: inline-flex; font-size: 1.1rem; padding: 4px 12px; }
+  /* fil d'Ariane sur une ligne, qui défile dans sa propre zone (fin visible) */
+  .barre-haut #fil { min-width: 0; padding: 8px 2px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .barre-haut #fil::-webkit-scrollbar { display: none; }
+  /* boutons réduits à leur icône (le texte reste lu par les lecteurs d'écran) */
+  .barre-haut #bouton-accessibilite { padding: 5px 10px; }
+  .barre-haut #bouton-accessibilite :is(.texte, .etat) { display: none; }
+  .barre-haut #bouton-accessibilite .icone { font-size: 18px; }
+  #bouton-recharger { padding: 4px 11px; font-size: 1.05rem; }
+  #bouton-recharger .texte { display: none; }
+
+  #contenu { overflow: visible; padding: 14px 12px; gap: 12px; }
+  h1 { font-size: 1.3rem; }
+  .entete-doc h1 { min-width: 0; flex-basis: 100%; }
+  .onglets { display: flex; width: 100%; }
+  .onglet { flex: 1; text-align: center; padding: 8px 6px; font-size: .82rem; }
+  .grille { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .vide { padding: 24px 16px; }
+  .docx, .texte-doc { padding: 20px 16px; }
+  /* tableaux trop larges : ils défilent dans leur cadre au lieu d'élargir la page */
+  .docx table, .texte-doc table { display: block; max-width: 100%; overflow-x: auto; }
+  /* Safari iOS élargit un cadre à la taille de son contenu : on le force à la largeur de l'écran */
+  .cadre-doc, .cadre-interactif { width: 1px; min-width: 100%; }
+  .cadre-doc { height: calc(100vh - 140px); height: calc(100dvh - 140px); min-height: 360px; }
+  .publication .pub-bloc { padding: 12px; }
+}
+
+/* ---- Impression (et vue « impression » utilisée pour fabriquer les PDF) ---- */
+@media print {
+  #barre, #fil, .entete-doc, #page-interactive { display: none !important; }
+  body { display: block; background: #fff; }
+  main, #contenu { height: auto; overflow: visible; padding: 0; }
+  .docx, .texte-doc { box-shadow: none; padding: 0; max-width: none; }
+  .pdf-page { box-shadow: none; break-after: page; }
+}
+body.impression { display: block; background: #fff; }
+body.impression #barre, body.impression #fil, body.impression .entete-doc, body.impression #page-interactive { display: none !important; }
+body.impression main, body.impression #contenu { height: auto; overflow: visible; padding: 0; }
+body.impression .docx, body.impression .texte-doc { box-shadow: none; padding: 0; max-width: none; }

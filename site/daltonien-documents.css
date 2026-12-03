@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Mode daltonien — documents HTML (cours, programmes, pages interactives)
+   --------------------------------------------------------------------------
+   Feuille AJOUTÉE à la volée par le site (site/daltonien.js) dans les pages
+   affichées : aucun fichier de Connaissances n'est modifié, aucun texte ne
+   change. Seules les couleurs (et quelques repères visuels non colorés)
+   sont adaptés.
+
+   Recommandations suivies :
+   1. Palette distinguable par les trois formes de daltonisme (protanopie,
+      deutéranopie, tritanopie) — calculée d'après la simulation de Machado
+      et al. (2009) : écart minimal ΔE porté de 6 à 20 entre les couleurs
+      des encadrés ; couleurs des solides 3D d'après Okabe & Ito.
+   2. Chaque couleur reste dans sa famille (bleu, violet, orange, rouge,
+      vert, gris) : un texte qui dit « en orange » reste vrai.
+   3. Contraste d'au moins 4,5:1 (WCAG 2.1, critère 1.4.3) pour tout texte
+      coloré et pour le texte blanc des titres d'encadrés.
+   4. L'information n'est jamais portée par la couleur seule (WCAG 1.4.1) :
+      soulignements distincts pour les mots colorés, symbole ⚠ sur les
+      encadrés « Attention », voyant creux/plein sur le bouton « À valider ».
+   ========================================================================== */
+
+:root {
+  --bleu: #117BB8;        --bleuclair: #E7F2F8;
+  --violet: #6D286B;      --violetclair: #F0EAF0;
+  --orange: #B65800;      --orangeclair: #F8EEE6;
+  --rouge: #970705;       --rougeclair: #F5E6E6;
+  --vert: #065339;        --vertclair: #E6EEEB;
+  --gris: #5E666B;        --grisclair: #F0F1F1;
+  --gris-titre: #687177;
+  /* faces des solides 3D (lues par le script de la page interactive) */
+  --solide-bleu: 86 180 233;
+  --solide-orange: 230 159 0;
+  --solide-vert: 0 158 115;
+}
+
+/* ---- Couleurs écrites en dur dans les cours ---- */
+.side a:hover { background: #CFE5F1; }
+.theoreme { border-color: var(--violet); background: var(--violetclair); }
+.theoreme .box-h { background: var(--violet); }
+.remarque .box-h { background: var(--gris-titre); }
+.exemple { border-color: #9CC6E0; }
+.pyth td.carre { background: var(--orangeclair); color: var(--orange); }
+th, td { border-color: #9CC6E0; }
+
+/* Programmes */
+h3.demos { color: var(--violet); }
+.statut-A { background: var(--violet); }
+.statut-S { background: var(--gris-titre); }
+.side .grp.actif > a { background: #CFE5F1; }
+
+/* Page interactive 1.7 (visionneuse de solides) */
+.interactif { border-color: var(--vert); background: var(--vertclair); }
+.interactif .box-h { background: var(--vert); }
+.s3d-choix button, .s3d-reset { border-color: var(--vert); color: var(--vert); }
+.s3d-choix button.actif { background: var(--vert); color: #fff; }
+.s3d-choix button:focus-visible, .s3d-reset:focus-visible, #s3d canvas:focus-visible { outline-color: var(--orange); }
+.s3d-nom { color: var(--bleu); }
+
+/* ---- Figures SVG : couleurs données en attributs (remplacées par le style) ---- */
+[fill="#1F5FA8" i] { fill: var(--bleu); }
+[stroke="#1F5FA8" i] { stroke: var(--bleu); }
+[fill="#C62828" i] { fill: var(--rouge); }
+[stroke="#C62828" i] { stroke: var(--rouge); }
+[fill="#D9730D" i] { fill: var(--orange); }
+[stroke="#D9730D" i] { stroke: var(--orange); }
+[fill="#2E7D32" i] { fill: var(--vert); }
+[stroke="#2E7D32" i] { stroke: var(--vert); }
+[fill="#5B3E96" i] { fill: var(--violet); }
+[stroke="#5B3E96" i] { stroke: var(--violet); }
+[fill="#E8F0FA" i] { fill: var(--bleuclair); }
+[fill="#FDF1E4" i] { fill: var(--orangeclair); }
+[fill="#8DB4E2" i] { fill: #9CCBEA; }
+[stroke="#9FBBE0" i] { stroke: #9CC6E0; }
+
+/* Couleurs données dans un attribut style="…" */
+[style*="#2E7D32" i] { color: var(--vert) !important; }
+[style*="#C62828" i] { color: var(--rouge) !important; }
+[style*="#D9730D" i] { color: var(--orange) !important; }
+[style*="#1F5FA8" i] { color: var(--bleu) !important; }
+
+/* ---- Repères non colorés (WCAG 1.4.1) ---- */
+/* Mots mis en couleur : un soulignement différent par couleur */
+.c-v, .c-num { text-decoration: underline solid; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.c-r, .c-den { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.c-o         { text-decoration: underline dashed; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Encadré « Attention » : symbole d'alerte, bordure épaisse */
+.attention { border-width: 3px; }
+.attention > .box-h::before { content: "⚠\FE0E\00a0"; }
+
+/* Bouton « À valider » : voyant plein (à valider) / creux (validé) */
+#valider .voyant { box-sizing: border-box; }
+#valider:not(.on) .voyant { background: transparent; border: 2px solid #6b6b6b; }
+#valider.on .voyant { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orange); }
+
+/* Liens toujours soulignés dans le texte (pas seulement colorés) */
+main p a, main li a, main td a, footer a { text-decoration: underline; }
